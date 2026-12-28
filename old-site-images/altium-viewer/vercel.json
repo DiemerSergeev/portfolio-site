@@ -1,0 +1,5 @@
+{
+  "headers": [
+    { "source": "/assets/pcb/(.*)", "headers": [ { "key": "Access-Control-Allow-Origin", "value": "*" } ] }
+  ]
+}

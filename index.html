@@ -67,9 +67,9 @@ nav .wrap{display:flex;align-items:center;justify-content:space-between;height:6
 .btn.sm{padding:8px 14px;font-size:14px}
 .btn svg{width:17px;height:17px}
 .cv{position:relative}
-.cvmenu{position:absolute;top:calc(100% + 8px);left:0;min-width:300px;background:#1f1913;border:1px solid #4a3c2d;border-radius:8px;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.5);display:none;z-index:60}
-nav .cvmenu{left:auto;right:0}
-.cv.open .cvmenu{display:block}
+.cvmenu{position:absolute;top:calc(100% + 8px);left:0;min-width:300px;background:#1f1913;border:1px solid #4a3c2d;border-radius:8px;padding:8px;box-shadow:0 18px 40px rgba(0,0,0,.5);z-index:60}
+nav .cvmenu{left:auto;right:0;transform-origin:top right}
+
 .cvmenu p{font-size:12.5px;color:#a99f90;padding:6px 10px 8px;font-family:var(--mf)}
 .cvmenu a{display:flex;justify-content:space-between;gap:10px;padding:9px 10px;border-radius:5px;text-decoration:none;font-size:14.5px;color:#efe8dc}
 .cvmenu a span{font-family:var(--mf);font-size:11.5px;color:#a99f90}
@@ -84,7 +84,11 @@ nav .cvmenu{left:auto;right:0}
 .hero .lead{font-size:18px;color:#c9bfb0}
 .ctas{display:flex;flex-wrap:wrap;gap:12px;margin:30px 0 22px}
 .status{font-family:var(--mf);font-size:13px;color:var(--mu);display:flex;align-items:center;gap:10px}
-.dot{width:8px;height:8px;border-radius:50%;background:#7bd389;box-shadow:0 0 0 4px rgba(123,211,137,.15)}
+.dot{width:8px;height:8px;border-radius:50%;background:#7bd389;position:relative;flex:none;box-shadow:0 0 6px rgba(123,211,137,.8)}
+.dot::before,.dot::after{content:"";position:absolute;inset:0;border-radius:50%;border:1.5px solid #7bd389;animation:ping 2.4s cubic-bezier(.2,.6,.3,1) infinite}
+.dot::after{animation-delay:1.2s}
+@keyframes ping{0%{transform:scale(1);opacity:.9}100%{transform:scale(4.2);opacity:0}}
+@media (prefers-reduced-motion:reduce){.dot::before,.dot::after{animation:none;opacity:0}}
 .portrait{position:relative;aspect-ratio:1;max-width:400px;justify-self:end;width:100%}
 .portrait svg{position:absolute;inset:0;width:100%;height:100%}
 .portrait .ph{position:absolute;inset:19%;border-radius:50%;overflow:hidden;border:3px solid var(--gold);box-shadow:0 0 0 9px #2a2118,0 0 0 10px #5a4632}
@@ -96,7 +100,7 @@ nav .cvmenu{left:auto;right:0}
 .stats span{font-size:14px;color:var(--mu)}
 
 /* about */
-.about .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center}
+.about .grid{display:grid;grid-template-columns:1.1fr .9fr;gap:60px;align-items:center;margin-top:26px}
 .about p+p{margin-top:16px}
 .about .txt{color:#cbd4e1;font-size:17px}
 .facts{display:grid;grid-template-columns:1fr 1fr;gap:1px;background:var(--ln);border:1px solid var(--ln);border-radius:8px;overflow:hidden;margin-top:30px}
@@ -151,16 +155,18 @@ nav .cvmenu{left:auto;right:0}
 .side>*+*{margin-top:18px}
 .dgrid>.side{align-self:end}
 #skills .dgrid>.side{align-self:center}
-.panel.kwide{margin-top:30px}
+.panel.kwide{margin-top:18px}
+#decoHW{inset:auto 0 auto auto;width:520px;height:210px;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 30%);mask-image:linear-gradient(90deg,transparent 0,#000 30%)}
+.decoimg.v{top:34px;width:300px;height:430px;background-position:center top;opacity:.6;-webkit-mask-image:linear-gradient(90deg,transparent,#000 35%),linear-gradient(180deg,#000 70%,transparent);-webkit-mask-composite:source-in;mask-image:linear-gradient(90deg,transparent,#000 35%),linear-gradient(180deg,#000 70%,transparent);mask-composite:intersect}
 .kpis.six{grid-template-columns:repeat(6,1fr);text-align:center}
 .panel.kwide+.panel.wide{margin-top:18px}
 @media (max-width:960px){.kpis.six{grid-template-columns:repeat(3,1fr)}}
 @media (max-width:620px){.kpis.six{grid-template-columns:repeat(2,1fr)}}
-.panel.wide{margin-top:30px}
+.panel.wide{margin-top:18px}
 .panel.wide .chips{gap:8px 8px}
-.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px}
+.kpis{display:grid;grid-template-columns:repeat(3,1fr);gap:14px;text-align:center}
 .kpis div b{display:block;font-family:var(--hf);font-size:26px;color:var(--ac);font-weight:600}
-.kpis div span{font-size:13.5px;color:var(--mu)}
+.kpis div span{display:block;font-size:13.5px;line-height:1.45;min-height:2.9em;color:var(--mu)}
 .skill-intro{text-align:center;max-width:760px;margin:0 auto 54px}
 .skill-intro .eyebrow{justify-content:center}
 .skill-intro .eyebrow::after{content:"";width:28px;height:1.5px;background:var(--ac)}
@@ -168,7 +174,7 @@ nav .cvmenu{left:auto;right:0}
 /* about tree, 8-layer board, IC background */
 .board8{display:block;width:100%;max-width:300px;height:auto;margin:0 auto 22px}
 .kpis.six{row-gap:20px}
-.decoimg{position:absolute;right:0;top:24px;width:44%;height:290px;background-size:contain;background-repeat:no-repeat;background-position:right center;opacity:.5;z-index:1;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 45%);mask-image:linear-gradient(90deg,transparent 0,#000 45%)}
+.decoimg{position:absolute;right:max(0px,calc((100% - var(--w))/2 + 28px));top:40px;width:min(44%,540px);height:330px;background-size:contain;background-repeat:no-repeat;background-position:right center;opacity:.55;z-index:1;pointer-events:none;-webkit-mask-image:linear-gradient(90deg,transparent 0,#000 45%);mask-image:linear-gradient(90deg,transparent 0,#000 45%)}
 /* PCB stackup */
 .stackwrap{display:grid;grid-template-columns:1fr 1.05fr;gap:40px;margin-top:40px;align-items:start}
 .stack{display:flex;flex-direction:column;border-radius:6px;overflow:hidden;border:1px solid #4c3d2e;box-shadow:0 20px 50px rgba(0,0,0,.35)}
@@ -229,9 +235,12 @@ nav .cvmenu{left:auto;right:0}
 /* contact popovers */
 .cpop{position:relative}
 .btn.ico{padding:12px 14px}
-.popm{display:none;position:absolute;top:calc(100% + 8px);left:0;z-index:60;width:max-content;max-width:calc(100vw - 40px);background:#1f1913;border:1px solid #4a3c2d;border-radius:8px;padding:12px;box-shadow:0 18px 40px rgba(0,0,0,.5)}
-.cpop.open .popm{display:block}
-.cpop[data-k="phone"] .popm,.cpop[data-k="github"] .popm{left:auto;right:0}
+.popm{position:absolute;top:calc(100% + 8px);left:0;z-index:60;width:max-content;max-width:calc(100vw - 40px);background:#1f1913;border:1px solid #4a3c2d;border-radius:8px;padding:12px;box-shadow:0 18px 40px rgba(0,0,0,.5)}
+.cpop[data-k="phone"] .popm,.cpop[data-k="github"] .popm{left:auto;right:0;transform-origin:top right}
+.popm,.cvmenu{opacity:0;visibility:hidden;pointer-events:none;transform:translateY(-6px) scale(.94);transform-origin:top left;transition:opacity .35s ease,transform .45s cubic-bezier(.22,1,.36,1),visibility 0s linear .45s}
+.goldcard .cvmenu{transform:translateY(6px) scale(.94)}
+.cpop.open .popm,.cv.open .cvmenu{opacity:1;visibility:visible;pointer-events:auto;transform:none;transition:opacity .35s ease,transform .45s cubic-bezier(.22,1,.36,1),visibility 0s}
+@media (prefers-reduced-motion:reduce){.popm,.cvmenu{transition:none}}
 .popm .ph{display:flex;align-items:center;gap:9px;font-family:var(--mf);font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);padding:2px 4px 10px;border-bottom:1px solid #3b3026;margin-bottom:10px}
 .popm .pi{width:26px;height:26px;border-radius:6px;display:grid;place-items:center;background:rgba(227,182,73,.12);border:1px solid rgba(227,182,73,.35)}
 .popm .pi svg{width:14px;height:14px}
@@ -243,6 +252,7 @@ nav .cvmenu{left:auto;right:0}
 .popm .pa a:hover{border-color:var(--gold);color:var(--gold)}
 .cbtn{font-family:var(--mf);font-size:11.5px;padding:3px 9px;margin-left:6px;border-radius:4px;border:1px solid rgba(29,21,12,.5);background:transparent;color:#1d150c;cursor:pointer;vertical-align:1px}
 .cbtn:hover{background:#1d150c;color:var(--gold)}
+.cbtn.reveal{margin-left:0}
 /* tree */
 .facts.one{grid-template-columns:1fr;margin-top:0}
 .tree{position:relative;margin-top:64px;padding-top:4px}
@@ -268,6 +278,7 @@ nav .cvmenu{left:auto;right:0}
 .pgrid .card.inR{opacity:0;transform:translateX(56px) scale(.97);transition:none}
 .pgrid .card.inL{opacity:0;transform:translateX(-56px) scale(.97);transition:none}
 /* project rail */
+.phint{margin-top:18px;text-align:center;font-family:var(--mf);font-size:12.5px;color:var(--mu);opacity:.7}
 .ptools{display:flex;justify-content:space-between;align-items:center;gap:16px;flex-wrap:wrap;margin:30px 0 26px}
 .ptools .filters{margin:0}
 .rnav{display:flex;align-items:center;gap:8px;font-family:var(--mf);font-size:13px;color:var(--mu)}
@@ -282,13 +293,47 @@ nav .cvmenu{left:auto;right:0}
 .card .acts{display:flex;gap:18px;align-items:center;margin-top:16px}
 .card .acts .glink{margin-top:0;background:none;border:0;cursor:pointer;font-family:var(--bf);padding:0}
 /* lightbox */
-.lb{position:fixed;inset:0;background:rgba(8,6,4,.94);z-index:100;display:none;flex-direction:column}
-.lb.open{display:flex}
+html{scrollbar-gutter:stable}
+html,body{overflow-x:clip}
+.lb{position:fixed;inset:0;background:rgba(8,6,4,.94);z-index:100;display:flex;flex-direction:column;opacity:0;visibility:hidden;pointer-events:none;transition:opacity .5s ease,visibility 0s linear .5s}
+.lb.open{opacity:1;visibility:visible;pointer-events:auto;transition:opacity .5s ease,visibility 0s}
+.lb>.bar,.lb .sc,.lb .vA,.lb .vF{transform-origin:50% 50%;transition:transform .55s cubic-bezier(.22,1,.36,1),opacity .5s ease}
+.lb:not(.open)>.bar{opacity:0}
+.lb:not(.open) .sc,.lb:not(.open) .vA,.lb:not(.open) .vF{transform:scale(.9);opacity:0}
+@media (prefers-reduced-motion:reduce){.lb,.lb>.bar,.lb .sc,.lb .vA,.lb .vF{transition:none}}
 .lb .bar{display:flex;justify-content:space-between;align-items:center;padding:14px 20px;color:#cfc6b8;font-family:var(--mf);font-size:13px;gap:12px}
 .lb .bar button{background:transparent;border:1px solid #4a3c2d;color:#efe8dc;border-radius:5px;padding:7px 12px;cursor:pointer;font-family:var(--mf)}
 .lbseg{display:flex;gap:4px}
 .lbseg button.on{background:var(--gold)!important;color:#1b140c!important;border-color:var(--gold)!important;font-weight:600}
 .lbh{font-size:12px;color:#8d8374}
+#lbx{background:var(--gold)!important;color:#1b140c!important;border-color:var(--gold)!important;font-weight:600;padding:8px 16px!important;font-size:13.5px}
+#lbx:hover{filter:brightness(1.08)}
+.lb.mF{background:rgba(6,5,4,.72);backdrop-filter:blur(6px);-webkit-backdrop-filter:blur(6px);align-items:center;justify-content:center}
+.lb.mF>.bar,.lb.mF .sc{display:none}
+.lb .vF{display:none}
+.lb.mF .vF{display:block;position:relative;width:min(1180px,calc(100vw - 48px));max-height:calc(100vh - 48px);overflow:hidden;background:#15110d;border:1px solid rgba(227,182,73,.55);border-radius:14px;box-shadow:0 30px 90px rgba(0,0,0,.65),0 0 0 6px rgba(227,182,73,.06)}
+.mfh{display:flex;align-items:center;justify-content:space-between;gap:16px;padding:14px 18px 14px 22px;border-bottom:1px solid #3a2f24;background:#1b1611}
+.mfh .t{font-family:var(--hf);font-weight:600;font-size:17px;color:#efe8dc}.mfh .t small{display:block;font-family:var(--mf);font-weight:400;font-size:11.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--gold);margin-bottom:2px}
+.mfh button{background:var(--gold);color:#1b140c;border:0;border-radius:7px;padding:9px 16px;font-family:var(--mf);font-weight:600;font-size:13.5px;cursor:pointer}
+.mfh button:hover{filter:brightness(1.08)}
+.mfb{padding:18px 22px 20px}
+.fw{color:#d9d1c3}
+.fw .la{background:#0f0d0b;border:1px solid #3a2f24;border-radius:10px;padding:10px 10px 6px}
+.fw .la svg{display:block;width:100%;height:auto}
+.fw .cap{font-family:var(--mf);font-size:11.5px;color:#8d8374;margin:7px 4px 0}
+.fw .cols{display:grid;grid-template-columns:1.1fr 1fr 1.15fr;gap:14px;margin-top:14px}
+.fw .cols.two{grid-template-columns:1.25fr 1fr}
+.fw .box{background:#1a1511;border:1px solid #3a2f24;border-radius:10px;padding:14px 16px}
+.fw h4{font-family:var(--mf);font-weight:500;font-size:11.5px;letter-spacing:.12em;text-transform:uppercase;color:var(--gold);margin-bottom:8px}
+.fw p{font-size:13.5px;line-height:1.55}
+.fw p+h4,.fw ul+h4,.fw .chips+h4,.fw p+p{margin-top:12px}
+.fw ul{list-style:none;display:grid;gap:5px;font-size:13.5px;line-height:1.45}
+.fw li b{color:#efe8dc;font-weight:600}
+.fw .chips{display:flex;flex-wrap:wrap;gap:5px}
+.fw .chip{font-family:var(--mf);font-size:11.5px;border:1px solid #4a3c2d;border-radius:5px;padding:3px 7px;color:#e9dcc2}
+@media (max-width:900px){.fw .cols,.fw .cols.two{grid-template-columns:1fr}.lb.mF .vF{overflow:auto}}
+
+
 .v3{display:none;position:relative;flex:1}
 .vA{display:none;position:relative;flex:1;flex-direction:column}.lb.mA .vA{display:flex}.lb.mA .sc{display:none}.lb.mA #lbhint{display:none}
 .vAwrap{flex:1;position:relative;overflow:hidden}.vAclip{position:absolute;overflow:hidden;display:none;border-radius:8px;background:#0b0f17}.vAclip.on{display:block}.vAclip iframe{position:absolute;left:0;top:0;width:1536px;height:825px;border:0;transform-origin:0 0}
@@ -331,7 +376,7 @@ nav .cvmenu{left:auto;right:0}
 .goldcard dl{display:grid;grid-template-columns:auto minmax(0,1fr);gap:12px 22px;align-content:center;font-size:15.5px}
 .goldcard dt{font-family:var(--mf);font-size:12px;letter-spacing:.1em;text-transform:uppercase;color:#5b4423;padding-top:2px}
 .goldcard dd a{text-decoration:none;border-bottom:1px solid rgba(29,21,12,.35)}
-.goldcard .cvmenu{background:#1f1913;top:auto;bottom:calc(100% + 8px)}
+.goldcard .cvmenu{background:#1f1913;top:auto;bottom:calc(100% + 8px);transform-origin:bottom left}
 footer{padding:34px 0 40px;font-family:var(--mf);font-size:12.5px;color:#7f7668;text-align:center}
 
 @media (max-width:960px){
@@ -380,7 +425,10 @@ footer{padding:34px 0 40px;font-family:var(--mf);font-size:12.5px;color:#7f7668;
 
 /* ladder buddy */
 .ladder{position:fixed;right:12px;top:78px;bottom:18px;width:30px;z-index:45;pointer-events:none}
-.ladder .rails{position:absolute;inset:0;border-left:2px solid rgba(227,182,73,.45);border-right:2px solid rgba(227,182,73,.45);background:repeating-linear-gradient(180deg,transparent 0 16px,rgba(227,182,73,.35) 16px 18px)}
+.ladder .rails{position:absolute;inset:0}
+.ladder .rung{position:absolute;left:3px;right:3px;top:0;bottom:0;background:repeating-linear-gradient(180deg,transparent 0 14px,#3f454b 14px,#c4cbd1 15px,#eef1f3 16px,#7b838a 17.5px,#2c3136 18.5px,transparent 18.5px 20px)}
+.ladder .rail{position:absolute;top:0;bottom:0;width:4px;border-radius:2px;background:linear-gradient(90deg,#4b5259,#d5dbe0 45%,#8d959c 70%,#3f454b);box-shadow:0 0 6px rgba(0,0,0,.45)}
+.ladder .rail.l{left:0}.ladder .rail.r{right:0}
 .climber{position:absolute;left:-6px;top:0;width:42px;height:52px;pointer-events:auto;cursor:grab;touch-action:none;filter:drop-shadow(0 4px 8px rgba(0,0,0,.5))}
 .climber.drag{cursor:grabbing}
 .climber svg{width:100%;height:100%;overflow:visible}
@@ -391,6 +439,8 @@ footer{padding:34px 0 40px;font-family:var(--mf);font-size:12.5px;color:#7f7668;
 .bubble.up{border-color:#d8955a}.bubble.up::after{border-color:#d8955a}
 .bubble a{display:inline-block;margin-top:8px;background:var(--gold);color:#1b140c;font-weight:600;text-decoration:none;padding:5px 12px;border-radius:5px;font-size:13px}
 @media (max-width:1100px){.ladder{display:none}}
+@media (max-width:620px){#contacts{position:relative}#contacts .cpop{position:static}#contacts .popm,#contacts .cpop[data-k] .popm{left:0;right:auto;transform-origin:top center}}
+@media (max-width:620px){.kpis,.kpis.six{grid-template-columns:1fr;gap:12px;text-align:left}.kpis div{display:flex;align-items:baseline;gap:14px}.kpis div b{flex:none;width:96px;font-size:24px}.kpis div span{min-height:0}}
 </style>
 </head>
 <body>
@@ -438,8 +488,8 @@ footer{padding:34px 0 40px;font-family:var(--mf);font-size:12.5px;color:#7f7668;
   <div class="wrap">
     <div class="stats">
       <div><b>~3 yrs</b><span>R&amp;D in hardware, firmware and test</span></div>
-      <div><b>40</b><span>production test boards owned end to end</span></div>
-      <div><b>$5,000</b><span>saved by building in-house test equipment instead of buying it</span></div>
+      <div><b>40+</b><span>production test boards owned end to end</span></div>
+      <div><b>~$5,000</b><span>saved by building in-house test equipment instead of buying it</span></div>
       <div><b>50+</b><span>firmware projects for STM32, AVR, ESP32</span></div>
     </div>
   </div>
@@ -450,13 +500,14 @@ footer{padding:34px 0 40px;font-family:var(--mf);font-size:12.5px;color:#7f7668;
 <!-- ============ ABOUT (layer B) ============ -->
 <section class="B pad about" id="about">
   <div class="wrap">
+    <div class="eyebrow">About me</div>
+    <h2>One engineer, the whole chain</h2>
     <div class="grid">
       <div>
-        <div class="eyebrow">About me</div>
-        <h2>One engineer, the whole chain</h2>
         <div class="txt">
-          <p>I like to own the whole chain: the schematic, the board, the firmware that runs it, and the test that proves it works. For almost three years I worked as an R&amp;D engineer at an accredited testing laboratory for electronic components, where every board I designed had to measure something precisely and keep doing it in production.</p>
-          <p>Everything grows from one base, electronics engineering. The professional branches are hardware, firmware and test work. FPGA, IC and RF design grew from my Master's degree and the YADRO school, with real projects behind each one. I am looking for a long-term role where I can grow deeper in one direction, while the others help me see the whole system.</p>
+          <p>I own the whole chain: the schematic, the board, the firmware that runs it and the test that proves it works. For almost three years I did exactly that as an R&amp;D engineer at an accredited testing laboratory for electronic components, where every board had to measure precisely and keep doing it in production. My skills have been proven on real hardware, and I am confident in what I deliver.</p>
+          <p>Three things drive me. The moment when long work finally gives the result I aimed for, or a better one, and that result is useful to other people. Electronics itself: how much intelligence fits into a few millimetres of silicon, and how beautiful its inner structure is. And creativity in the details: a board that is clear for the next engineer, with clean, symmetric routing that is a pleasure to look at.</p>
+          <p>Everything grows from one base, electronics engineering. Hardware, firmware and test are my professional branches; FPGA, IC and RF design grew from my Master's degree and the YADRO school, with real projects behind each one.</p>
         </div>
       </div>
       <div>
@@ -491,13 +542,13 @@ footer{padding:34px 0 40px;font-family:var(--mf);font-size:12.5px;color:#7f7668;
         <div><div class="when">May 2024 – Aug 2026</div><div class="where">Russia</div></div>
         <div>
           <h3>Hardware Design &amp; Embedded Software Engineer</h3>
-          <div class="co">GK SNAB LTD · R&amp;D engineer at an accredited testing laboratory for electronic components</div>
+          <div class="co">GK SNAB LTD · Accredited testing laboratory for electronic components</div>
           <ul>
-            <li>Owned the full lifecycle of about 40 production test boards for analog, digital and high-precision ICs, from concept and schematic to long-term maintenance.</li>
+            <li>Owned the full lifecycle of 40+ production test boards for analog, digital and high-precision ICs, from concept and schematic to long-term maintenance.</li>
             <li>Designed 5+ high-speed PCBs of up to 8 layers with 50 Ω impedance, 10 ps delay matching and 0.5 mm pitch BGA escape routing.</li>
             <li>Built automated in-house measurement equipment: saved up to $5,000 on purchased equipment and cut measurement time about in half.</li>
             <li>Developed 50+ firmware projects in C/C++ on a reusable architecture that made new development up to 3× faster.</li>
-            <li>Defined pass/fail criteria from datasheets, developed measurement methods and supported qualification tests (temperature, vibration, salt spray) and documentation.</li>
+            <li>Defined pass/fail criteria from datasheets, developed measurement methods, and kept my boards and test programs running through production and qualification testing.</li>
           </ul>
         </div>
       </div>
@@ -505,7 +556,7 @@ footer{padding:34px 0 40px;font-family:var(--mf);font-size:12.5px;color:#7f7668;
         <div><div class="when">Jan 2023 – Sep 2023</div><div class="where">Russia</div></div>
         <div>
           <h3>Embedded Software Engineer Intern</h3>
-          <div class="co">ARMAN LTD</div>
+          <div class="co">ARMAN LTD · Industrial emergency alarm and communication systems</div>
           <ul>
             <li>Migrated AVR-based PCBA firmware to Microchip Studio, rewriting it with register-level peripheral control and debugging on real hardware.</li>
             <li>Worked in a cross-functional team of circuit designers, developers and test engineers; tracked tasks in Jira and managed code in Git.</li>
@@ -552,13 +603,13 @@ footer{padding:34px 0 40px;font-family:var(--mf);font-size:12.5px;color:#7f7668;
   <svg class="deco" id="decoHW" aria-hidden="true"></svg>
   <div class="wrap">
     <div class="skill-intro">
-      <div class="eyebrow">Skills, layer by layer</div>
-      <h2>Six layers, one engineer</h2>
-      <p class="lead" style="margin:0 auto">From the strongest professional experience at the bottom of the stack to the directions I built through study and projects.</p>
+      <div class="eyebrow">Skills, branch by branch</div>
+      <h2>Six branches, one engineer</h2>
+      <p class="lead" style="margin:0 auto">From the branches I use every day at work to the ones I grew through study and projects.</p>
     </div>
-    <div class="dhead"><span class="lnum">Layer 01 / 06</span><span class="tag">Professional experience</span></div>
+    <div class="dhead"><span class="lnum">Branch 01 / 06</span><span class="tag">Professional experience</span></div>
     <h2>Hardware &amp; PCB Design</h2>
-    <p class="lead">About 40 production test boards for analog, digital and high-precision ICs, owned from concept and schematic through layout, bring-up and validation to long-term maintenance.</p>
+    <p class="lead">More than 40 production test boards for analog, digital and high-precision ICs, owned from concept and schematic through layout, bring-up and validation to long-term maintenance.</p>
     <div class="dgrid">
       <div class="can">
         <h4>What I can do</h4>
@@ -575,8 +626,8 @@ footer{padding:34px 0 40px;font-family:var(--mf);font-size:12.5px;color:#7f7668;
         <svg class="board8" id="board8" viewBox="0 0 360 425" role="img" aria-label="Exploded view of an 8-layer printed circuit board: four signal layers and four plane layers"></svg>
       </div>
     </div>
-    <div class="panel wide kwide"><div class="kpis six"><div><b>40</b><span>production test boards, owned end to end</span></div><div><b>5+</b><span>high-speed boards</span></div><div><b>8</b><span>layers, own stackups</span></div><div><b>50 Ω</b><span>controlled impedance</span></div><div><b>10 ps</b><span>delay matching</span></div><div><b>0.5 mm</b><span>pitch BGA escape routing</span></div></div></div>
-    <div class="panel wide"><div class="can"><h4>Tools</h4></div><div class="chips"><span class="chip">Altium Designer</span><span class="chip">KiCad</span><span class="chip">LTspice</span><span class="chip">MATLAB</span><span class="chip">Schematic capture</span><span class="chip">Component selection</span><span class="chip">ECAD library management</span><span class="chip">Signal integrity</span><span class="chip">Impedance control</span><span class="chip">Differential pairs</span><span class="chip">Length matching</span><span class="chip">Grounding &amp; shielding</span><span class="chip">ESD protection</span><span class="chip">EMC</span><span class="chip">Analog &amp; mixed-signal</span><span class="chip">Op-amp circuits</span><span class="chip">Signal conditioning</span><span class="chip">Filter design</span><span class="chip">ADC circuits</span><span class="chip">DC/DC · LDO</span><span class="chip">PCIe · FMC · Ethernet</span><span class="chip">DFM / DFT</span><span class="chip">Gerber · BOM</span><span class="chip">ZIF &amp; test sockets</span><span class="chip">Pogo pins</span><span class="chip">BGA contacting</span><span class="chip">SMD soldering &amp; rework</span></div></div>
+    <div class="panel wide kwide"><div class="kpis six"><div><b>~3 yrs</b><span>hardware &amp; PCB design, professional</span></div><div><b>40+</b><span>production test boards, owned end to end</span></div><div><b>5+</b><span>high-speed boards</span></div><div><b>8</b><span>layers, own stackups</span></div><div><b>50 Ω</b><span>controlled impedance</span></div><div><b>10 ps</b><span>delay matching</span></div></div></div>
+    <div class="panel wide"><div class="can"><h4>Skills &amp; tools</h4></div><div class="chips"><span class="chip">Altium Designer</span><span class="chip">KiCad</span><span class="chip">LTspice</span><span class="chip">MATLAB</span><span class="chip">Schematic capture</span><span class="chip">Component selection</span><span class="chip">ECAD library management</span><span class="chip">Signal integrity</span><span class="chip">Impedance control</span><span class="chip">Differential pairs</span><span class="chip">Length matching</span><span class="chip">Grounding &amp; shielding</span><span class="chip">ESD protection</span><span class="chip">EMC</span><span class="chip">Analog &amp; mixed-signal</span><span class="chip">Op-amp circuits</span><span class="chip">Signal conditioning</span><span class="chip">Filter design</span><span class="chip">ADC circuits</span><span class="chip">DC/DC · LDO</span><span class="chip">PCIe · FMC · Ethernet</span><span class="chip">DFM / DFT</span><span class="chip">Gerber · BOM</span><span class="chip">ZIF &amp; test sockets</span><span class="chip">Pogo pins</span><span class="chip">BGA contacting</span><span class="chip">SMD soldering &amp; rework</span></div></div>
   </div>
 </section>
 
@@ -586,7 +637,7 @@ footer{padding:34px 0 40px;font-family:var(--mf);font-size:12.5px;color:#7f7668;
 <section class="B dir" id="test">
   <svg class="deco" id="decoTest" aria-hidden="true"></svg>
   <div class="wrap">
-    <div class="dhead"><span class="lnum">Layer 02 / 06</span><span class="tag">Professional experience</span></div>
+    <div class="dhead"><span class="lnum">Branch 02 / 06</span><span class="tag">Professional experience</span></div>
     <h2>Test &amp; Measurement Automation</h2>
     <p class="lead">I turn a datasheet into a test: what to measure, how to measure it precisely, and the equipment that does it automatically, again and again.</p>
     <div class="dgrid">
@@ -596,14 +647,15 @@ footer{padding:34px 0 40px;font-family:var(--mf);font-size:12.5px;color:#7f7668;
           <li><b>Define pass/fail criteria</b> from datasheets and standards, and write the measurement method.</li>
           <li><b>Build automated test equipment:</b> test boards, sockets, relay matrices and the control software.</li>
           <li><b>Precision measurements:</b> four-wire Kelvin, bias currents and offsets, LCR parameters, timing.</li>
-          <li><b>Support qualification tests:</b> temperature, vibration and salt spray, with the documentation.</li>
+          <li><b>Lab instruments:</b> oscilloscopes, signal generators, LCR meters, precision multimeters, power supplies and logic analyzers; spectrum and network analyzers through a remote lab.</li>
+          <li><b>Keep tests running:</b> support my boards and software through production and qualification testing, and fix whatever stops a measurement.</li>
         </ul>
       </div>
       <div class="side">
-        <div class="panel"><div class="kpis"><div><b>~2×</b><span>faster measurements with in-house equipment</span></div><div><b>$5k</b><span>saved on off-the-shelf equipment</span></div><div><b>40</b><span>test boards in production</span></div></div></div>
+        <div class="panel"><div class="kpis"><div><b>~3 yrs</b><span>test &amp; measurement, professional</span></div><div><b>40+</b><span>test boards in production</span></div><div><b>3</b><span title="Op-amps, Ethernet transformers, Ethernet switch ICs">unique measurement systems built</span></div></div></div>
       </div>
     </div>
-    <div class="panel wide"><div class="can"><h4>Tools</h4></div><div class="chips"><span class="chip">ATE</span><span class="chip">Test automation (Python)</span><span class="chip">LabVIEW</span><span class="chip">C · C++ · C#</span><span class="chip">SQL</span><span class="chip">Bash</span><span class="chip">Verification &amp; validation</span><span class="chip">Hardware bring-up</span><span class="chip">Debugging</span><span class="chip">DFT</span><span class="chip">Oscilloscopes</span><span class="chip">Logic analyzers</span><span class="chip">LCR meters</span><span class="chip">Multimeters</span><span class="chip">Electronic loads</span><span class="chip">JTAG / SWD</span><span class="chip">ZIF &amp; test sockets</span><span class="chip">Pogo pins</span><span class="chip">BGA contacting</span><span class="chip">Qualification tests</span><span class="chip">Git · Jira (Agile)</span></div></div>
+    <div class="panel wide"><div class="can"><h4>Skills &amp; tools</h4></div><div class="chips"><span class="chip">ATE</span><span class="chip">Test automation (Python)</span><span class="chip">LabVIEW</span><span class="chip">C · C++ · C#</span><span class="chip">SQL</span><span class="chip">Bash</span><span class="chip">Verification &amp; validation</span><span class="chip">Hardware bring-up</span><span class="chip">Debugging</span><span class="chip">DFT</span><span class="chip">Oscilloscopes</span><span class="chip">Signal generators</span><span class="chip">Logic analyzers</span><span class="chip">LCR meters</span><span class="chip">Multimeters</span><span class="chip">Power supplies</span><span class="chip">Electronic loads</span><span class="chip">JTAG / SWD</span><span class="chip">ZIF &amp; test sockets</span><span class="chip">Pogo pins</span><span class="chip">BGA contacting</span><span class="chip">Git · Jira (Agile)</span></div></div>
   </div>
 </section>
 
@@ -613,26 +665,25 @@ footer{padding:34px 0 40px;font-family:var(--mf);font-size:12.5px;color:#7f7668;
 <section class="A dir" id="embedded">
   <svg class="deco" id="decoMCU" aria-hidden="true"></svg>
   <div class="wrap">
-    <div class="dhead"><span class="lnum">Layer 03 / 06</span><span class="tag">Professional experience</span></div>
+    <div class="dhead"><span class="lnum">Branch 03 / 06</span><span class="tag">Professional experience</span></div>
     <h2>Embedded Firmware &amp; Software</h2>
     <p class="lead">More than 50 firmware projects in C/C++ for STM32, ATmega and ESP32 measurement systems, plus the software around them: from a Linux kernel driver to a web application.</p>
     <div class="dgrid">
       <div class="can">
         <h4>What I can do</h4>
         <ul>
-          <li><b>Drivers straight from datasheets:</b> Flash/EEPROM, temperature sensors, an external 12-bit ADC, clock generators, GPIO expanders.</li>
-          <li><b>Bare-metal and register-level work</b> on ARM Cortex-M and AVR: timers, DMA, ADC, interrupts.</li>
-          <li><b>A reusable firmware architecture</b> that made new projects up to 3× faster and measurements up to 5× faster.</li>
-          <li><b>Bring-up and debugging</b> on real hardware, with the oscilloscope next to the debugger.</li>
-          <li><b>Software around the hardware:</b> ASP.NET Core web app with MySQL, a Linux network driver, Python and LabVIEW automation.</li>
+          <li><b>Drivers written from scratch</b> for memories, sensors, external ADCs, clock generators, I/O expanders and displays: full bring-up and every operating mode the application needs.</li>
+          <li><b>Bare-metal and register-level work</b> on ARM Cortex-M and AVR: timers, DMA, ADC, interrupts, low-level peripherals.</li>
+          <li><b>Firmware architecture:</b> modular, reusable drivers and HAL layers that make new projects quick to start and easy to maintain.</li>
+          <li><b>Bring-up and debugging</b> on real hardware, with the oscilloscope and logic analyzer next to the debugger.</li>
+          <li><b>Software around the hardware:</b> web applications with databases, Linux kernel drivers, Python and LabVIEW test automation.</li>
         </ul>
       </div>
       <div class="side">
-        <div class="panel"><div class="kpis"><div><b>50+</b><span>firmware projects</span></div><div><b>3×</b><span>faster development with my architecture</span></div><div><b>5×</b><span>faster measurements</span></div></div></div>
-        <div class="panel"><div class="can"><h4>Interfaces</h4></div><div class="chips"><span class="chip">UART</span><span class="chip">SPI</span><span class="chip">I²C</span><span class="chip">CAN</span><span class="chip">BLE</span><span class="chip">Ethernet</span><span class="chip">TCP/IP</span><span class="chip">FMC</span><span class="chip">GPIO</span><span class="chip">Timers · PWM</span><span class="chip">ADC</span><span class="chip">DMA</span><span class="chip">Clock (PLL)</span><span class="chip">Flash · EEPROM</span><span class="chip">ISR</span></div></div>
+        <div class="panel"><div class="kpis"><div><b>~3 yrs</b><span>embedded firmware, professional</span></div><div><b>50+</b><span>firmware projects</span></div><div><b>15+</b><span>interfaces and MCU peripherals</span></div></div></div>
       </div>
     </div>
-    <div class="panel wide"><div class="can"><h4>Languages &amp; tools</h4></div><div class="chips"><span class="chip">C</span><span class="chip">C++</span><span class="chip">C#</span><span class="chip">Python</span><span class="chip">Bash</span><span class="chip">Tcl</span><span class="chip">Verilog</span><span class="chip">SQL</span><span class="chip">STM32 (HAL, LL)</span><span class="chip">AVR</span><span class="chip">ESP32</span><span class="chip">Arduino</span><span class="chip">Bare-metal</span><span class="chip">FreeRTOS</span><span class="chip">Register-level</span><span class="chip">Device drivers</span><span class="chip">Linux kernel modules</span><span class="chip">ASP.NET Core</span><span class="chip">OOP</span><span class="chip">STM32CubeIDE · CubeMX</span><span class="chip">Microchip Studio</span><span class="chip">AVR-GCC · AVRDUDE</span><span class="chip">PlatformIO</span><span class="chip">Makefile · CMake</span><span class="chip">ST-Link</span><span class="chip">JTAG / SWD</span><span class="chip">PuTTY · Tera Term · Minicom</span><span class="chip">Git · Jira (Agile)</span><span class="chip">LaTeX</span></div></div>
+    <div class="panel wide"><div class="can"><h4>Languages, interfaces, skills &amp; tools</h4></div><div class="chips"><span class="chip">C</span><span class="chip">C++</span><span class="chip">C#</span><span class="chip">Python</span><span class="chip">Bash</span><span class="chip">Tcl</span><span class="chip">Verilog</span><span class="chip">SQL</span><span class="chip">UART</span><span class="chip">SPI</span><span class="chip">I2C</span><span class="chip">CAN</span><span class="chip">BLE</span><span class="chip">Ethernet</span><span class="chip">TCP/IP</span><span class="chip">FMC</span><span class="chip">GPIO</span><span class="chip">Timers · PWM</span><span class="chip">ADC</span><span class="chip">DMA</span><span class="chip">Clock (PLL)</span><span class="chip">Flash · EEPROM</span><span class="chip">ISR</span><span class="chip">STM32 (HAL, LL)</span><span class="chip">AVR</span><span class="chip">ESP32</span><span class="chip">Arduino</span><span class="chip">Bare-metal</span><span class="chip">FreeRTOS</span><span class="chip">Register-level</span><span class="chip">Device drivers</span><span class="chip">Linux kernel modules</span><span class="chip">ASP.NET Core</span><span class="chip">OOP</span><span class="chip">STM32CubeIDE · CubeMX</span><span class="chip">Microchip Studio</span><span class="chip">AVR-GCC · AVRDUDE</span><span class="chip">PlatformIO</span><span class="chip">Makefile · CMake</span><span class="chip">ST-Link</span><span class="chip">JTAG / SWD</span><span class="chip">PuTTY · Tera Term · Minicom</span><span class="chip">Git · Jira (Agile)</span><span class="chip">LaTeX</span></div></div>
   </div>
 </section>
 
@@ -642,24 +693,25 @@ footer{padding:34px 0 40px;font-family:var(--mf);font-size:12.5px;color:#7f7668;
 <section class="B dir" id="fpga">
   <svg class="deco" id="decoFPGA" aria-hidden="true"></svg>
   <div class="wrap">
-    <div class="dhead"><span class="lnum">Layer 04 / 06</span><span class="tag">Academic &amp; YADRO school</span></div>
+    <div class="dhead"><span class="lnum">Branch 04 / 06</span><span class="tag">Academic &amp; YADRO school</span></div>
     <h2>FPGA &amp; Digital Design</h2>
     <p class="lead">RTL in SystemVerilog and Verilog, from simulation to a bitstream running on a real board.</p>
     <div class="dgrid">
       <div class="can">
         <h4>What I can do</h4>
         <ul>
-          <li><b>Finite state machines and sensor drivers:</b> my HC-SR04 driver for a team project on Arty A7, with a 10 µs trigger and echo-width measurement.</li>
-          <li><b>Verified modules with testbenches:</b> 26 at the YADRO school, including valid/busy handshakes, a round-robin arbiter and bit-serial arithmetic.</li>
-          <li><b>Full Vivado flow:</b> synthesis, implementation and bitstream from a Tcl script, debugging with ILA.</li>
-          <li><b>Processor level:</b> customised the SCR1 RISC-V core (reset and trap vectors, breakpoint handler) and simulated it in Verilator.</li>
+          <li><b>RTL design</b> in SystemVerilog and Verilog: finite state machines, FIFOs, arbiters, handshake interfaces and arithmetic units.</li>
+          <li><b>Verification:</b> self-checking testbenches and simulation in xsim, Verilator and Icarus, waveform debugging in GTKWave.</li>
+          <li><b>Full FPGA flow:</b> constraints, synthesis, implementation, timing closure and bitstream, scripted with Tcl in Vivado.</li>
+          <li><b>On-board debugging</b> with ILA, and interfaces to sensors and peripherals on real development boards.</li>
+          <li><b>Processor and DSP level:</b> working with RISC-V cores, AXI buses, DDS and FFT blocks.</li>
         </ul>
       </div>
       <div class="side">
-        <div class="panel"><div class="kpis"><div><b>26</b><span>SystemVerilog modules verified</span></div><div><b>4</b><span>FPGA projects on GitHub</span></div><div><b>2</b><span>FPGA families: Artix-7, Spartan-6</span></div></div></div>
+        <div class="panel"><div class="kpis"><div><b>~2 yrs</b><span>FPGA &amp; digital design, academic</span></div><div><b>30+</b><span>modules verified with testbenches</span></div><div><b>4</b><span>FPGA projects on GitHub</span></div></div></div>
       </div>
     </div>
-    <div class="panel wide"><div class="can"><h4>Tools &amp; boards</h4></div><div class="chips"><span class="chip">SystemVerilog</span><span class="chip">Verilog</span><span class="chip">VHDL (basic)</span><span class="chip">RTL design</span><span class="chip">FSM</span><span class="chip">FIFO</span><span class="chip">AXI / AXI-Stream</span><span class="chip">Clock management</span><span class="chip">XDC constraints</span><span class="chip">Static timing analysis</span><span class="chip">Vivado · Tcl batch build</span><span class="chip">Intel / Altera FPGA</span><span class="chip">SoC FPGA</span><span class="chip">ILA</span><span class="chip">xsim · GTKWave</span><span class="chip">Verilator</span><span class="chip">Icarus Verilog</span><span class="chip">Xilinx ISE</span><span class="chip">DDS · DSP · FFT</span><span class="chip">MATLAB</span><span class="chip">Arty A7 (Artix-7)</span><span class="chip">Spartan-6</span></div></div>
+    <div class="panel wide"><div class="can"><h4>Skills, tools &amp; boards</h4></div><div class="chips"><span class="chip">SystemVerilog</span><span class="chip">Verilog</span><span class="chip">VHDL (basic)</span><span class="chip">RTL design</span><span class="chip">FSM</span><span class="chip">FIFO</span><span class="chip">AXI / AXI-Stream</span><span class="chip">Clock management</span><span class="chip">XDC constraints</span><span class="chip">Static timing analysis</span><span class="chip">Vivado · Tcl batch build</span><span class="chip">Intel / Altera FPGA</span><span class="chip">SoC FPGA</span><span class="chip">ILA</span><span class="chip">xsim · GTKWave</span><span class="chip">Verilator</span><span class="chip">Icarus Verilog</span><span class="chip">Xilinx ISE</span><span class="chip">DDS · DSP · FFT</span><span class="chip">MATLAB</span><span class="chip">Arty A7 (Artix-7)</span><span class="chip">Spartan-6</span></div></div>
   </div>
 </section>
 
@@ -667,26 +719,27 @@ footer{padding:34px 0 40px;font-family:var(--mf);font-size:12.5px;color:#7f7668;
 
 <!-- ============ L5 IC (A) ============ -->
 <section class="A dir" id="ic">
-  <div class="decoimg" style="background-image:url(assets/img/ic-die.jpg)" aria-hidden="true"></div>
+  <div class="decoimg v" style="background-image:url(assets/img/ic-die-v.jpg)" aria-hidden="true"></div>
   <div class="wrap">
-    <div class="dhead"><span class="lnum">Layer 05 / 06</span><span class="tag">Academic projects</span></div>
+    <div class="dhead"><span class="lnum">Branch 05 / 06</span><span class="tag">Academic projects</span></div>
     <h2>IC Design &amp; Layout</h2>
-    <p class="lead">The full CMOS block flow in Cadence Virtuoso on a 0.18 µm process: transistor-level schematic, simulation, full-custom layout, DRC/LVS, parasitic extraction and post-layout verification.</p>
+    <p class="lead">The full CMOS block flow in Cadence Virtuoso on a 180 nm process: transistor-level schematic, simulation, full-custom layout, DRC/LVS, parasitic extraction and post-layout verification.</p>
     <div class="dgrid">
       <div class="can">
         <h4>What I can do</h4>
         <ul>
-          <li><b>Digital blocks to layout:</b> a 4-bit counter from Karnaugh maps to a 1200 µm² layout; post-layout speed dropped from 1.35 GHz to 850–900 MHz, and I could show why.</li>
-          <li><b>Cell library:</b> NAND/NOR, XOR, MUX and flip-flops sized for equal rise and fall delays.</li>
-          <li><b>Analog layout:</b> a differential amplifier with matched devices, and a compact SRAM cell tiled into an array.</li>
-          <li><b>Statistics and automation:</b> corner, temperature and Monte Carlo runs scripted in OCEAN.</li>
+          <li><b>Digital IC design:</b> logic synthesis by hand, standard cells and sequential blocks taken from schematic to full-custom layout.</li>
+          <li><b>Analog IC design:</b> differential amplifiers and analog blocks with device sizing, matching and biasing.</li>
+          <li><b>Layout and physical verification:</b> hierarchical layout, power grids, DRC, LVS and parasitic extraction.</li>
+          <li><b>Simulation and sign-off:</b> DC, AC and transient analysis, PVT corners and Monte Carlo, pre- and post-layout comparison.</li>
+          <li><b>Automation:</b> simulation and characterization runs scripted in OCEAN and Tcl.</li>
         </ul>
       </div>
       <div class="side">
-        <div class="panel"><div class="kpis"><div><b>1200 µm²</b><span>full-custom counter layout</span></div><div><b>0.18 µm</b><span>CMOS process</span></div><div><b>5</b><span>IC projects on GitHub</span></div></div></div>
+        <div class="panel"><div class="kpis"><div><b>~3 yrs</b><span>digital &amp; analog IC design, academic</span></div><div><b>180 nm</b><span>CMOS process</span></div><div><b>5</b><span>IC projects on GitHub</span></div></div></div>
       </div>
     </div>
-    <div class="panel wide"><div class="can"><h4>Tools</h4></div><div class="chips"><span class="chip">Cadence Virtuoso</span><span class="chip">Layout XL</span><span class="chip">Hierarchical layout</span><span class="chip">Power grid routing</span><span class="chip">Transistor matching</span><span class="chip">Assura DRC / LVS / ERC</span><span class="chip">QRC extraction</span><span class="chip">Spectre</span><span class="chip">ADE L / ADE XL</span><span class="chip">Post-layout simulation</span><span class="chip">DC · AC · transient</span><span class="chip">PVT corners</span><span class="chip">Monte Carlo</span><span class="chip">OCEAN · Tcl</span><span class="chip">Standard cell characterization</span><span class="chip">Static timing analysis</span><span class="chip">Verilog RTL</span><span class="chip">LTspice</span><span class="chip">Unix / Linux shell</span></div></div>
+    <div class="panel wide"><div class="can"><h4>Skills &amp; tools</h4></div><div class="chips"><span class="chip">Cadence Virtuoso</span><span class="chip">Layout XL</span><span class="chip">Hierarchical layout</span><span class="chip">Power grid routing</span><span class="chip">Transistor matching</span><span class="chip">Assura DRC / LVS / ERC</span><span class="chip">QRC extraction</span><span class="chip">Spectre</span><span class="chip">ADE L / ADE XL</span><span class="chip">Post-layout simulation</span><span class="chip">DC · AC · transient</span><span class="chip">PVT corners</span><span class="chip">Monte Carlo</span><span class="chip">OCEAN · Tcl</span><span class="chip">Standard cell characterization</span><span class="chip">Static timing analysis</span><span class="chip">Verilog RTL</span><span class="chip">LTspice</span><span class="chip">Unix / Linux shell</span></div></div>
   </div>
 </section>
 
@@ -696,24 +749,25 @@ footer{padding:34px 0 40px;font-family:var(--mf);font-size:12.5px;color:#7f7668;
 <section class="B dir" id="rf">
   <svg class="deco" id="decoRF" aria-hidden="true"></svg>
   <div class="wrap">
-    <div class="dhead"><span class="lnum">Layer 06 / 06</span><span class="tag">Academic projects</span></div>
+    <div class="dhead"><span class="lnum">Branch 06 / 06</span><span class="tag">Academic projects</span></div>
     <h2>RF &amp; Microwave Design</h2>
     <p class="lead">Amplifiers, filters, couplers and matching networks in Keysight ADS, from transistor models to EM-verified layouts.</p>
     <div class="dgrid">
       <div class="can">
         <h4>What I can do</h4>
         <ul>
-          <li><b>Power amplifier design:</b> a 1 GHz GaN HEMT amplifier on Rogers RO4350, from I-V curves and stabilisation through load-pull to an EM-verified board.</li>
-          <li><b>Matching and stability:</b> Smith chart matching, stub networks, stability analysis of pHEMT amplifiers.</li>
-          <li><b>Passive structures:</b> a Chebyshev microstrip filter, a 4 GHz branch-line coupler, a PIN-diode antenna switch.</li>
-          <li><b>EM analysis</b> of microstrip and grounded coplanar lines, and a 1.8 GHz CMOS LNA.</li>
+          <li><b>Amplifier design:</b> power amplifiers and LNAs, from transistor models, biasing and stability to the final layout.</li>
+          <li><b>Impedance matching</b> on the Smith chart: lumped and distributed networks, stubs and load-pull.</li>
+          <li><b>Passive structures:</b> microstrip filters, hybrid couplers, PIN-diode switches and transmission lines.</li>
+          <li><b>EM simulation</b> in Keysight ADS Momentum: microstrip and coplanar lines, via fencing, substrate stackups.</li>
+          <li><b>RF performance analysis:</b> S-parameters, noise figure, gain compression, P1dB and IP3.</li>
         </ul>
       </div>
       <div class="side">
-        <div class="panel"><div class="kpis"><div><b>16.5 dB</b><span>gain, GaN PA</span></div><div><b>34.5 dBm</b><span>output power</span></div><div><b>11</b><span>RF projects on GitHub</span></div></div></div>
+        <div class="panel"><div class="kpis"><div><b>~3 yrs</b><span>RF &amp; analog design, academic</span></div><div><b>11</b><span>RF projects on GitHub</span></div><div><b>6</b><span>types of RF circuits designed</span></div></div></div>
       </div>
     </div>
-    <div class="panel wide"><div class="can"><h4>Tools</h4></div><div class="chips"><span class="chip">Keysight ADS</span><span class="chip">Harmonic Balance</span><span class="chip">Momentum EM</span><span class="chip">LineCalc</span><span class="chip">LNA design</span><span class="chip">PA design</span><span class="chip">Mixer design</span><span class="chip">Impedance matching</span><span class="chip">Smith chart</span><span class="chip">S-parameters</span><span class="chip">Noise figure</span><span class="chip">Stability analysis</span><span class="chip">Load-pull</span><span class="chip">P1dB · IP3</span><span class="chip">Filters</span><span class="chip">Hybrid couplers</span><span class="chip">PIN-diode switches</span><span class="chip">Microstrip · GCPW</span><span class="chip">Via fencing</span><span class="chip">Substrate stackup</span><span class="chip">Mathcad</span><span class="chip">MATLAB</span><span class="chip">Spectrum analyzers</span><span class="chip">VNA (remote lab)</span></div></div>
+    <div class="panel wide"><div class="can"><h4>Skills &amp; tools</h4></div><div class="chips"><span class="chip">Keysight ADS</span><span class="chip">Harmonic Balance</span><span class="chip">Momentum EM</span><span class="chip">LineCalc</span><span class="chip">LNA design</span><span class="chip">PA design</span><span class="chip">Mixer design</span><span class="chip">Impedance matching</span><span class="chip">Smith chart</span><span class="chip">S-parameters</span><span class="chip">Noise figure</span><span class="chip">Stability analysis</span><span class="chip">Load-pull</span><span class="chip">P1dB · IP3</span><span class="chip">Filters</span><span class="chip">Hybrid couplers</span><span class="chip">PIN-diode switches</span><span class="chip">Microstrip · GCPW</span><span class="chip">Via fencing</span><span class="chip">Substrate stackup</span><span class="chip">Mathcad</span><span class="chip">MATLAB</span><span class="chip">Spectrum analyzers</span><span class="chip">VNA (remote lab)</span></div></div>
   </div>
 </section>
 
@@ -723,13 +777,14 @@ footer{padding:34px 0 40px;font-family:var(--mf);font-size:12.5px;color:#7f7668;
 <section class="A pad" id="projects">
   <div class="wrap">
     <div class="eyebrow">Projects</div>
-    <h2>Selected work</h2>
-    <p class="lead">Three projects from each direction. Use the tabs or the arrows to move between them; code, schematics and reports are on GitHub.</p>
+    <h2>The projects I am proudest of</h2>
+    <p class="lead">Fifteen complete pieces of engineering across five fields: production-grade multilayer boards, firmware and drivers, RTL, transistor-level layouts and microwave amplifiers. Each one comes with its code, schematics and reports on GitHub.</p>
     <div class="ptools">
       <div class="tabs" id="tabs"><span class="drop" id="drop"></span><button data-f="pcb">PCB</button><button data-f="emb">Embedded &amp; SW</button><button data-f="fpga">FPGA</button><button data-f="ic">IC</button><button data-f="rf">RF</button></div>
       <div class="rnav"><span id="pcount"></span><button id="rprev" aria-label="Previous category">←</button><button id="rnext" aria-label="Next category">→</button></div>
     </div>
     <div class="pgrid" id="pgrid"></div>
+    <p class="phint">Switch fields with the tabs or the arrows</p>
   </div>
 </section>
 
@@ -739,23 +794,23 @@ footer{padding:34px 0 40px;font-family:var(--mf);font-size:12.5px;color:#7f7668;
 <section class="B pad" id="beyond">
   <div class="wrap">
     <div class="eyebrow">Beyond work</div>
-    <h2>An engineer at home too</h2>
-    <p class="lead">Engineering is how I think, not only my job title. The same skills I use at work help me understand, repair and improve the devices around me.</p>
+    <h2>Engineering is a way of thinking</h2>
+    <p class="lead">Boards and code are only where it shows. Engineering means breaking a complex system into parts, measuring before deciding, predicting how things will behave and planning the way to a result that works, on time. I bring that mindset everywhere: to everyday problems, to complex electronics and to fields that are completely new to me.</p>
     <div class="bw">
       <div class="panel">
         <svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><path d="M6 22 24 7l18 15"/><path d="M10 19v22h28V19"/><circle cx="24" cy="30" r="5"/><path d="M24 22v3M24 35v3M16 30h3M29 30h3M18.5 24.5l2 2M27.5 33.5l2 2M18.5 35.5l2-2M27.5 26.5l2-2"/></svg>
-        <h3>Household appliances</h3>
-        <p>I can take a complex household device apart, work out how it is built and how it works, find its weak points and repair it. For example, I repaired a washing machine control board myself: power transistors, fuses and relays switching mains-level loads.</p>
+        <h3>Everyday problems</h3>
+        <p>The same mindset that works on micro- and nanoelectronics works on the electronics around me: kettles, irons, washing machines, any household appliance. I can take a device apart, understand how it is built and why it failed, and bring it back to life.</p>
       </div>
       <div class="panel">
         <svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><rect x="9" y="9" width="30" height="21" rx="2"/><path d="M4 36h40l-3 4H7z"/><rect x="18" y="14" width="12" height="11" rx="1"/><path d="M21 14v-2M27 14v-2M21 25v2M27 25v2M18 17.5h-2M18 21.5h-2M30 17.5h2M30 21.5h2"/></svg>
-        <h3>Laptops, gamepads and PCs</h3>
+        <h3>Complex electronics</h3>
         <p>Compact electronics with tiny ICs and fragile flex cables need careful hands. I have repaired laptops and console gamepads, and I clean devices, replace thermal paste, assemble PCs and improve their cooling.</p>
       </div>
       <div class="panel">
         <svg class="ic" viewBox="0 0 48 48" fill="none" stroke="currentColor" stroke-width="2"><circle cx="20" cy="20" r="13"/><path d="M30 30l13 13"/><path d="M11 21h4l2-5 3 10 3-8 2 3h4"/></svg>
-        <h3>The same approach as in the lab</h3>
-        <p>Measure instead of guessing, isolate the faulty block, fix the root cause and verify. The process is the same for a test board and for a device at home.</p>
+        <h3>The same approach as in research</h3>
+        <p>The research method works far beyond electronics. In a field that is new to me, even a distant one, I map how it works, collect data, test hypotheses and plan the next steps with clear deadlines. That is why I get into new areas quickly and often see more than what lies on the surface.</p>
       </div>
     </div>
   </div>
@@ -768,16 +823,16 @@ footer{padding:34px 0 40px;font-family:var(--mf);font-size:12.5px;color:#7f7668;
   <div class="wrap">
     <div class="goldcard">
       <div>
-        <h2>Let's build something that works</h2>
-        <p>I am looking for a long-term role in hardware, embedded, test and validation or FPGA, where I can grow together with the team. Open to junior positions, relocation, and on-site or remote work.</p>
+        <h2>Seen enough? Let's talk.</h2>
+        <p>Almost three years of R&amp;D, 40+ production boards, 50+ firmware projects and real work across six branches of electronics. If my profile caught your interest, I would be glad to discuss a role in your team, a joint project, or simply to connect. Open to relocation, on-site or remote work.</p>
         <div class="ctas">
           <a class="btn dk" href="mailto:dmitrii.sergeev.alekseevich@gmail.com">Email me</a>
           <div class="cv" data-cv><button class="btn" type="button" aria-haspopup="true" aria-expanded="false">Download CV ▾</button></div>
         </div>
       </div>
       <dl>
-        <dt>Email</dt><dd><a href="mailto:dmitrii.sergeev.alekseevich@gmail.com">dmitrii.sergeev.alekseevich@gmail.com</a> <button class="cbtn" data-copy="dmitrii.sergeev.alekseevich@gmail.com">Copy</button></dd>
-        <dt>Phone</dt><dd><button class="cbtn" data-reveal>Show number</button></dd>
+        <dt>Email</dt><dd><a href="mailto:dmitrii.sergeev.alekseevich@gmail.com">dmitrii.sergeev.alekseevich@gmail.com</a></dd>
+        <dt>Phone</dt><dd><button class="cbtn reveal" data-reveal>Show number</button></dd>
         <dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/dmitrii-diemer-sergeev/" target="_blank" rel="noopener">linkedin.com/in/dmitrii-diemer-sergeev</a></dd>
         <dt>GitHub</dt><dd><a href="https://github.com/DiemerSergeev" target="_blank" rel="noopener">github.com/DiemerSergeev</a></dd>
         <dt>Location</dt><dd>Vietnam · open to relocation</dd>
@@ -787,15 +842,30 @@ footer{padding:34px 0 40px;font-family:var(--mf);font-size:12.5px;color:#7f7668;
   <footer>© 2026 Dmitrii Sergeev</footer>
 </section>
 
-<div class="ladder" id="ladder" aria-hidden="true"><div class="rails"></div>
+<div class="ladder" id="ladder" aria-hidden="true"><div class="rails"><div class="rung"></div><div class="rail l"></div><div class="rail r"></div></div>
   <div class="climber" id="climber" title="Drag me to scroll">
-    <svg viewBox="0 0 42 52" fill="none" stroke="#efe8dc" stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round">
-      <path d="M12 9a9 9 0 0 1 18 0z" fill="#e3b649" stroke="#e3b649"/><path d="M10 9h22" stroke="#c99a2e" stroke-width="3"/>
-      <circle cx="21" cy="14" r="5.5" fill="#d9b48f" stroke="none"/>
-      <path d="M21 20v15"/>
-      <g class="f1"><path d="M21 24l-9-6M21 24l9 2"/><path d="M21 35l-7 5v6M21 35l8 8"/></g>
-      <g class="f2"><path d="M21 24l-9 2M21 24l9-6"/><path d="M21 35l-8 8M21 35l7 5v6"/></g>
-    </svg>
+    <svg viewBox="0 0 42 52" fill="none" stroke-linecap="round" stroke-linejoin="round"><g class="f1">
+ <path d="M18.5 34 L15 39 L15 45" stroke="#2f5597" stroke-width="4.4"/><path d="M23.5 34 L26 41 L27 47" stroke="#2f5597" stroke-width="4.4"/>
+ <ellipse cx="14.5" cy="46.2" rx="3.2" ry="1.9" fill="#5a3a22"/><ellipse cx="27.5" cy="48.2" rx="3.2" ry="1.9" fill="#5a3a22"/>
+ <path d="M17 23 L12 17 L11 12" stroke="#c8552f" stroke-width="3.6"/><path d="M25 23 L30 27 L31 31" stroke="#c8552f" stroke-width="3.6"/>
+ <circle cx="11" cy="11.5" r="2.3" fill="#f4efe6"/><circle cx="31" cy="32" r="2.3" fill="#f4efe6"/>
+</g><g class="f2">
+ <path d="M18.5 34 L16 41 L15 47" stroke="#2f5597" stroke-width="4.4"/><path d="M23.5 34 L27 39 L27 45" stroke="#2f5597" stroke-width="4.4"/>
+ <ellipse cx="14.5" cy="48.2" rx="3.2" ry="1.9" fill="#5a3a22"/><ellipse cx="27.5" cy="46.2" rx="3.2" ry="1.9" fill="#5a3a22"/>
+ <path d="M17 23 L12 27 L11 31" stroke="#c8552f" stroke-width="3.6"/><path d="M25 23 L30 17 L31 12" stroke="#c8552f" stroke-width="3.6"/>
+ <circle cx="11" cy="32" r="2.3" fill="#f4efe6"/><circle cx="31" cy="11.5" r="2.3" fill="#f4efe6"/>
+</g><rect x="15.5" y="19.5" width="11" height="10" rx="3.5" fill="#c8552f"/>
+ <path d="M15.8 25.5h10.4v7.2a2.6 2.6 0 0 1-2.6 2.6h-5.2a2.6 2.6 0 0 1-2.6-2.6z" fill="#2f5597"/>
+ <path d="M17.2 25.6 L17.6 20.6 M24.8 25.6 L24.4 20.6" stroke="#2f5597" stroke-width="1.8"/>
+ <circle cx="17.9" cy="26.9" r=".95" fill="#f0c03a"/><circle cx="24.1" cy="26.9" r=".95" fill="#f0c03a"/><ellipse cx="21" cy="13.6" rx="5.6" ry="5.9" fill="#e8b98f"/>
+ <circle cx="15.6" cy="14.2" r="1.3" fill="#e8b98f"/><circle cx="26.4" cy="14.2" r="1.3" fill="#e8b98f"/>
+ <ellipse cx="18.9" cy="13.4" rx=".75" ry="1.05" fill="#1d1712"/><ellipse cx="23.1" cy="13.4" rx=".75" ry="1.05" fill="#1d1712"/>
+ <ellipse cx="21" cy="15.4" rx="1.3" ry="1" fill="#d99d72"/>
+ <path d="M17.6 17.1 Q19.3 16 21 16.9 Q22.7 16 24.4 17.1 Q22.8 18.4 21 17.7 Q19.2 18.4 17.6 17.1z" fill="#4a2f1d"/>
+ <path d="M15.2 10.6 Q15.4 4.2 21 4 Q26.6 4.2 26.8 10.6z" fill="#f0c03a"/>
+ <path d="M14.2 10.4 h13.6 a.9 .9 0 0 1 0 1.8 h-13.6 a.9 .9 0 0 1 0-1.8z" fill="#c9951f"/>
+ <path d="M21 4.2 v6.2" stroke="#c9951f" stroke-width="1.1"/>
+ <path d="M17.2 6.6 Q18 5.4 19.4 5" stroke="#fff3c4" stroke-width=".9" opacity=".8"/></svg>
   </div>
   <div class="bubble" id="bubble"></div>
 </div>
@@ -804,6 +874,7 @@ footer{padding:34px 0 40px;font-family:var(--mf);font-size:12.5px;color:#7f7668;
   <div class="sc" id="lbs"><img id="lbi" alt=""><div class="spin" id="lbIs"><i></i><span>Loading layout…</span></div></div>
   <div class="vA" id="lbA"><div class="vAwrap" id="lbAw"></div><div class="spin" id="lbAs"><i></i><span>Loading 3D model…</span></div><div class="vAhint">3D model loaded from my GitHub (viewer: ECAD Forge). Loading takes 10–20 seconds. Drag to rotate, scroll to zoom.</div></div>
   <div class="v3" id="lb3"><div class="v3c" id="lb3c"></div><div class="v3bar"><button data-v="iso">Angle</button><button data-v="top">Top</button><button data-v="bottom">Bottom</button><button data-v="spin">Auto-rotate</button></div><div class="v3load" id="lb3l"></div><div class="v3hint">Drag to rotate · scroll or pinch to zoom · right-drag to pan</div></div>
+  <div class="vF" id="lbF"></div>
   <div class="lens" id="lbl"></div>
 </div>
 
@@ -894,20 +965,26 @@ drawTree();addEventListener('resize',drawTree);document.fonts&&document.fonts.re
 
 /* ---------- layer 01 background: coupled diff pairs with 45° bends and accordion tuning ---------- */
 {
-  const s=document.getElementById('decoHW');s.setAttribute('viewBox','0 0 1440 900');s.setAttribute('preserveAspectRatio','xMaxYMin meet');
-  const g=el('g',{opacity:.42},s);
-  const col='#cf8a4a';
-  // bus of 3 pairs, routed in parallel with constant spacing
+  const s=document.getElementById('decoHW');s.setAttribute('viewBox','990 262 520 210');s.setAttribute('preserveAspectRatio','xMaxYMid meet');
+  const place=()=>{const sec=s.parentElement,h=sec.querySelector('.dhead');if(!h)return;s.style.top=(h.getBoundingClientRect().top-sec.getBoundingClientRect().top-6)+'px'};place();addEventListener('resize',place);document.fonts&&document.fonts.ready.then(place);
+  const defs=el('defs',{},s);
+  const lg=el('linearGradient',{id:'hwfade',gradientUnits:'userSpaceOnUse',x1:1180,y1:0,x2:1400,y2:0},defs);
+  el('stop',{offset:0,'stop-color':'#fff'},lg);el('stop',{offset:1,'stop-color':'#fff','stop-opacity':0},lg);
+  const mk=el('mask',{id:'hwmask',maskUnits:'userSpaceOnUse',x:0,y:-200,width:1600,height:1100},defs);
+  el('rect',{x:0,y:-200,width:1600,height:1100,fill:'url(#hwfade)'},mk);
+  const g=el('g',{opacity:.5,mask:'url(#hwmask)'},s);
+  const TOP='#d9503f',BOT='#4a86d9',VIA='#e3b649';
+  // bus of 3 pairs, routed in parallel with constant spacing (top, bottom, top layer)
   const bus=[[1500,300],[1260,300],[1210,350],[1010,350]];
-  [-22,0,22].forEach(o=>drawPair(g,offsetPoly(bus,o),6,2,col,1));
-  // a 4th pair tuned with accordion bumps for length matching (both traces follow together)
+  [[-22,TOP],[0,BOT],[22,TOP]].forEach(([o,c])=>drawPair(g,offsetPoly(bus,o),6,2,c,1));
+  // a 4th pair on the bottom layer, tuned with accordion bumps for length matching
   const acc=accordion(1110,452,4,40,38,8,22);
   const c=dedupe([[1010,452],...acc,[1500,452]]);
-  drawPair(g,c,6,2,'#e3b649',1);
+  drawPair(g,c,6,2,BOT,1);
   // differential via pairs where each pair changes layer
-  [[328,col],[350,col],[372,col],[452,'#e3b649']].forEach(([y,cl])=>{
-    el('circle',{cx:1004,cy:y-3,r:4,fill:'none',stroke:cl,'stroke-width':2},g);
-    el('circle',{cx:1004,cy:y+3+6,r:4,fill:'none',stroke:cl,'stroke-width':2},g);
+  [328,350,372,452].forEach(y=>{
+    el('circle',{cx:1004,cy:y-3,r:4,fill:'none',stroke:VIA,'stroke-width':2},g);
+    el('circle',{cx:1004,cy:y+3+6,r:4,fill:'none',stroke:VIA,'stroke-width':2},g);
   });
 }
 
@@ -967,23 +1044,35 @@ drawTree();addEventListener('resize',drawTree);document.fonts&&document.fonts.re
 /* ---------- layer 06 background: Smith chart ---------- */
 {
   const s=document.getElementById('decoRF');s.setAttribute('viewBox','0 0 1440 800');s.setAttribute('preserveAspectRatio','xMaxYMin meet');
-  const cx=1180,cy=270,R=230;
+  const cx=1215,cy=235,R=155;
   const defs=el('defs',{},s);const cp=el('clipPath',{id:'smc'},defs);el('circle',{cx,cy,r:R},cp);
-  const g=el('g',{opacity:.24,fill:'none',stroke:'#97a6bb','stroke-width':1.3},s);
+  const mk=el('marker',{id:'sma',viewBox:'0 0 10 10',refX:8,refY:5,markerWidth:7,markerHeight:7,orient:'auto-start-reverse'},defs);el('path',{d:'M0 0L10 5L0 10z',fill:'#97a6bb'},mk);
+  const g=el('g',{opacity:.28,fill:'none',stroke:'#97a6bb','stroke-width':1.2},s);
   const gi=el('g',{'clip-path':'url(#smc)'},g);
   [0.2,0.5,1,2,5].forEach(r=>{const rr=R/(1+r);el('circle',{cx:cx+R-rr,cy,r:rr},gi)});
   [0.2,0.5,1,2,5].forEach(x=>{const rr=R/x;el('circle',{cx:cx+R,cy:cy-rr,r:rr},gi);el('circle',{cx:cx+R,cy:cy+rr,r:rr},gi)});
   el('line',{x1:cx-R,y1:cy,x2:cx+R,y2:cy},gi);
   el('circle',{cx,cy,r:R,stroke:'#d8955a','stroke-width':2},g);
   const gm=el('g',{opacity:.62,fill:'none'},s);
-  // single-stub match in the upper (inductive) half: series line along |Γ|=0.55, then shunt element along g=1 to the centre
+  // single-stub match in the upper (inductive) half: series line along |G|=0.55, then shunt element along g=1 to the centre
   const rho=0.55, P=(gx,gy)=>[cx+gx*R,cy-gy*R], a0=160*Math.PI/180;
   const [lx,ly]=P(rho*Math.cos(a0),rho*Math.sin(a0)), [mx,my]=P(-rho*rho,rho*Math.sqrt(1-rho*rho));
-  el('path',{d:`M${lx} ${ly} A ${rho*R} ${rho*R} 0 0 1 ${mx} ${my}`,stroke:'#e3b649','stroke-width':3.4},gm);
-  el('path',{d:`M${mx} ${my} A ${R/2} ${R/2} 0 0 1 ${cx} ${cy}`,stroke:'#e3b649','stroke-width':3.4,'stroke-dasharray':'8 6'},gm);
-  el('circle',{cx:lx,cy:ly,r:7,fill:'#e3b649',stroke:'none'},gm);
-  el('circle',{cx:mx,cy:my,r:5,fill:'#0b1320',stroke:'#e3b649','stroke-width':2},gm);
-  el('circle',{cx,cy,r:7,fill:'#d8955a',stroke:'none'},gm);
+  el('path',{d:`M${lx} ${ly} A ${rho*R} ${rho*R} 0 0 1 ${mx} ${my}`,stroke:'#e3b649','stroke-width':3},gm);
+  el('path',{d:`M${mx} ${my} A ${R/2} ${R/2} 0 0 1 ${cx} ${cy}`,stroke:'#e3b649','stroke-width':3,'stroke-dasharray':'7 5'},gm);
+  el('circle',{cx:lx,cy:ly,r:6,fill:'#e3b649',stroke:'none'},gm);
+  el('circle',{cx:mx,cy:my,r:4.5,fill:'#0b1320',stroke:'#e3b649','stroke-width':2},gm);
+  el('circle',{cx,cy,r:6,fill:'#d8955a',stroke:'none'},gm);
+  // annotations
+  const ga=el('g',{opacity:.55,fill:'#97a6bb','font-family':'JetBrains Mono, monospace','font-size':15},s);
+  const T=(x,y,t,o={})=>{const e=el('text',Object.assign({x,y},o),ga);e.textContent=t;return e};
+  T(cx,cy-R-22,'Z = R + jX',{'text-anchor':'middle','font-size':19,fill:'#e3b649'});
+  const arc=(a1,a2,r)=>{const A=d=>[cx+r*Math.cos(d*Math.PI/180),cy-r*Math.sin(d*Math.PI/180)];const[p1,q1]=A(a1),[p2,q2]=A(a2);return `M${p1} ${q1} A ${r} ${r} 0 0 ${a1<a2?0:1} ${p2} ${q2}`};
+  el('path',{d:arc(150,110,R+16),stroke:'#97a6bb','stroke-width':1.4,fill:'none','marker-end':'url(#sma)'},ga);
+  el('path',{d:arc(-150,-110,R+16),stroke:'#97a6bb','stroke-width':1.4,fill:'none','marker-end':'url(#sma)'},ga);
+  T(cx-R-8,cy-R*0.78,'+jX  inductive',{'text-anchor':'end'});
+  T(cx-R-8,cy+R*0.78+12,'−jX  capacitive',{'text-anchor':'end'});
+  T(cx+6,cy+22,'Z₀ = 50 Ω');
+  T(cx-R+6,cy-8,'short',{'font-size':12});T(cx+R-6,cy-8,'open',{'font-size':12,'text-anchor':'end'});
 }
 
 /* ---------- exploded 8-layer board (layer 01) ---------- */
@@ -1032,45 +1121,45 @@ const ICONS={
  hs:`<svg viewBox="0 0 200 130" fill="none" stroke="${K}" stroke-width="2"><rect x="12" y="30" width="50" height="70" rx="4"/><rect x="138" y="30" width="50" height="70" rx="4"/>${mono(37,69,'SRC',K,10)}${mono(163,69,'DST',K,10)}<path d="M62 46h70m-6-5 6 5-6 5" stroke="${G}"/><path d="M62 65h70m-6-5 6 5-6 5" stroke="${G}" stroke-width="4"/><path d="M138 84H68m6-5-6 5 6 5" stroke="${S}"/>${mono(100,41,'valid',G,9)}${mono(100,60,'data',G,9)}${mono(100,99,'ready',S,9)}</svg>`,
  ic:`<svg viewBox="0 0 200 130" fill="none" stroke="${G}" stroke-width="2"><rect x="50" y="10" width="100" height="110" rx="3"/>${[0,1,2,3,4,5].map(i=>`<rect x="${58+i*15}" y="16" width="9" height="9"/><rect x="${58+i*15}" y="105" width="9" height="9"/>`).join('')}<rect x="72" y="38" width="56" height="54" stroke="${K}"/><path d="M84 50v30M100 50v30M116 50v30" stroke="#d9534f" stroke-width="3"/><path d="M76 56h48M76 74h48" stroke="#4caf7a" stroke-width="1.6"/><path d="M72 44h56M72 86h56" stroke="#4f7fd9" stroke-width="3"/></svg>`,
  gates:`<svg viewBox="0 0 200 130" fill="none" stroke="${G}" stroke-width="2"><path d="M30 35h22a30 30 0 0 1 0 60H30z"/><circle cx="87" cy="65" r="5"/><path d="M14 50h16M14 80h16M92 65h10"/><path d="M110 35q16 30 0 60q46 0 62-30q-16-30-62-30z" stroke="${K}"/><circle cx="177" cy="65" r="5" stroke="${K}"/><path d="M100 50h14M100 80h14M182 65h12" stroke="${K}"/>${mono(52,118,'NAND',G,9)}${mono(140,118,'NOR',K,9)}</svg>`,
- diffamp:`<svg viewBox="0 0 200 130" fill="none" stroke="${K}" stroke-width="2"><path d="M70 46v32M130 46v32" stroke-width="3"/><path d="M62 46v32M138 46v32"/><path d="M62 62H34M138 62h28" stroke="${G}"/><path d="M70 46V24h60v22M70 78v18h60V78"/><path d="M100 96v8"/><circle cx="100" cy="113" r="9"/><path d="M100 108v10m-3-3 3 3 3-3"/><path d="M100 24v-8" stroke="${S}"/>${mono(26,58,'in+',G,9)}${mono(176,58,'in−',G,9)}</svg>`,
- sram:`<svg viewBox="0 0 200 130" fill="none" stroke="${G}" stroke-width="2"><path d="M28 12v110M172 12v110" stroke="${K}"/><path d="M14 22h172" stroke="${S}"/><path d="M82 42v32l26-16z"/><circle cx="111" cy="58" r="3"/><path d="M118 92V60l-26 16z"/><circle cx="89" cy="76" r="3"/><path d="M114 58h14v34h-10M82 58H68v18h21" /><path d="M28 58h22M150 92h22" stroke="${K}"/><path d="M50 50v16M58 50v16M142 84v16M150 84v16" /><path d="M54 22v28M146 22v62" stroke="${S}" stroke-width="1.4"/><path d="M58 58h10M128 92h14"/>${mono(28,128,'BL',K,9)}${mono(172,128,'BLB',K,9)}${mono(186,18,'WL',S,8.5,'end')}</svg>`,
+ diffamp:`<svg viewBox="0 0 200 130" fill="none" stroke="${K}" stroke-width="2"><path d="M70 10h60" stroke="${S}"/>${mono(100,7,'VDD',S,7.5)}<path d="M88 10v6l-5 3 10 4-10 4 10 4-5 3v6M112 10v6l-5 3 10 4-10 4 10 4-5 3v6"/><path d="M88 40v18h-8M112 40v18h8"/><path d="M80 56v24M120 56v24" stroke-width="3.2"/><path d="M74 56v24M126 56v24"/><path d="M80 80h8v10M120 80h-8v10M88 90h24M100 90v7"/><circle cx="100" cy="106" r="9"/><path d="M100 101v10m-3-3 3 3 3-3"/><path d="M100 115v5M92 120h16M95 123h10M98 126h4" stroke="${S}"/><path d="M38 68h36M126 68h36" stroke="${G}"/><path d="M112 48h50" stroke="${G}"/><circle cx="112" cy="48" r="2.2" fill="${K}"/>${mono(22,72,'in+',G,9)}${mono(178,72,'in−',G,9)}${mono(176,52,'out',G,9)}</svg>`,
+ sram:`<svg viewBox="0 0 200 130" fill="none" stroke="${G}" stroke-width="2"><path d="M14 16h172" stroke="${S}"/>${mono(100,11,'WL',S,8.5)}<path d="M28 10v104M172 10v104" stroke="${K}"/>${mono(28,125,'BL',K,9)}${mono(172,125,'BLB',K,9)}<path d="M40 74h16M144 74h16" stroke-width="3.2"/><path d="M40 68h16M144 68h16"/><path d="M48 68V16M152 68V16" stroke="${S}" stroke-width="1.4"/><path d="M28 82h12v-8M56 74v8h14M172 82h-12v-8M144 74v8h-14"/><path d="M70 48v42M130 48v42"/><path d="M70 50h16M86 40v20l24-10z"/><circle cx="113" cy="50" r="3"/><path d="M116 50h14M130 90h-16M114 80v20l-24-10z"/><circle cx="87" cy="90" r="3"/><path d="M84 90H70"/><circle cx="70" cy="82" r="2.2" fill="${G}"/><circle cx="130" cy="82" r="2.2" fill="${G}"/>${mono(64,44,'Q',G,8.5)}${mono(138,44,'Q̄',G,8.5)}</svg>`,
  mc:`<svg viewBox="0 0 200 130" fill="none" stroke="${G}" stroke-width="2">${Array.from({length:13},(_,i)=>{const x=24+i*12,h=Math.round(84*Math.exp(-((i-6)**2)/8));return `<rect x="${x}" y="${106-h}" width="9" height="${h}" fill="rgba(227,182,73,.25)"/>`}).join('')}<path d="M16 106h170" stroke="${S}"/><path d="M28 104C60 104 76 20 101 20s41 84 73 84" stroke="${K}"/>${mono(101,122,'Monte Carlo · corners',S,9)}</svg>`,
  rf:`<svg viewBox="0 0 200 130" fill="none" stroke="${K}" stroke-width="2"><circle cx="12" cy="65" r="4"/><path d="M16 65h48"/><path d="M36 65V40" stroke="${G}" stroke-width="5"/><path d="M70 35v60l46-30z"/><path d="M64 65h6M116 65h60"/><path d="M146 65v26" stroke="${G}" stroke-width="5"/><circle cx="180" cy="65" r="4"/>${mono(88,69,'PA',K,11)}</svg>`,
  smith:`<svg viewBox="0 0 200 130" fill="none" stroke="${S}" stroke-width="1.3"><defs><clipPath id="smi"><circle cx="100" cy="65" r="55"/></clipPath></defs><g clip-path="url(#smi)"><circle cx="128" cy="65" r="27"/><circle cx="141" cy="65" r="14"/><circle cx="155" cy="10" r="55"/><circle cx="155" cy="120" r="55"/><path d="M45 65h110"/></g><circle cx="100" cy="65" r="55" stroke="${K}" stroke-width="2"/><path d="M134 92A40 40 0 0 1 82 98A30 30 0 0 0 100 65" stroke="${G}" stroke-width="2.6"/><circle cx="134" cy="92" r="4" fill="${G}" stroke="none"/><circle cx="100" cy="65" r="4" fill="${K}" stroke="none"/></svg>`,
- lpf:`<svg viewBox="0 0 200 130" fill="none" stroke="${G}" stroke-width="2"><path d="M8 40h184"/><path d="M8 100h184" stroke="${S}"/>${[40,100,160].map(x=>`<path d="M${x} 40v22M${x-10} 62h20M${x-10} 68h20M${x} 68v32" stroke="${K}"/>`).join('')}${[70,130].map(x=>`<rect x="${x-12}" y="33" width="24" height="14" fill="#0d1626"/>`).join('')}${[70,130].map(x=>`<path d="M${x-12} 40a4 4 0 0 1 8 0a4 4 0 0 1 8 0a4 4 0 0 1 8 0"/>`).join('')}${mono(100,122,'5th-order Chebyshev · 1 GHz',S,9)}</svg>`,
+ lpf:`<svg viewBox="0 0 200 130" fill="none" stroke="${G}" stroke-width="2"><path d="M8 40h184"/><path d="M8 100h184" stroke="${S}"/>${[40,100,160].map(x=>`<path d="M${x} 40v22M${x-10} 62h20M${x-10} 68h20M${x} 68v32" stroke="${K}"/>`).join('')}${[70,130].map(x=>`<rect x="${x-12}" y="33" width="24" height="14" fill="#0d1626" stroke="none"/>`).join('')}${[70,130].map(x=>`<path d="M${x-12} 40a4 4 0 0 1 8 0a4 4 0 0 1 8 0a4 4 0 0 1 8 0"/>`).join('')}${mono(100,122,'5th-order Chebyshev · 1 GHz',S,9)}</svg>`,
  coupler:`<svg viewBox="0 0 200 130" fill="none" stroke="${K}" stroke-width="2"><path d="M65 30h70M65 100h70" stroke-width="7"/><path d="M65 30v70M135 30v70" stroke-width="3"/><path d="M65 30H25M65 100H25M135 30h40M135 100h40" stroke="${G}"/>${mono(18,34,'1',G,10)}${mono(18,104,'2',G,10)}${mono(182,34,'4',G,10)}${mono(182,104,'3',G,10)}${mono(100,70,'λ/4',S,10)}</svg>`,
  pin:`<svg viewBox="0 0 200 130" fill="none" stroke="${K}" stroke-width="2"><circle cx="12" cy="70" r="4"/><path d="M16 70h50"/><path d="M66 58v24l22-12z" fill="rgba(216,149,90,.25)"/><path d="M88 58v24"/><path d="M88 70h60"/><path d="M148 70V30"/><path d="M134 18l14 14 14-14z" stroke="${G}"/><path d="M118 70v12" /><path d="${'M118 82'}a5 5 0 0 1 0 10a5 5 0 0 1 0 10a5 5 0 0 1 0 10" stroke="${S}"/>${mono(118,126,'bias',S,9)}${mono(77,50,'PIN',K,9)}</svg>`,
- lna:`<svg viewBox="0 0 200 130" fill="none" stroke="${G}" stroke-width="2"><path d="M14 30l10 10 10-10z"/><path d="M24 40v25h40"/><path d="M64 38v54l46-27z" stroke="${K}"/><path d="M110 65h60"/><circle cx="174" cy="65" r="4"/><path d="M87 88v6"/><path d="M87 94a5 5 0 0 1 0 10a5 5 0 0 1 0 10" stroke="${S}"/>${mono(82,69,'LNA',K,10)}${mono(150,52,'NF',S,9)}</svg>`
+ lna:`<svg viewBox="0 0 200 130" fill="none" stroke="${G}" stroke-width="2"><path d="M14 30l10 10 10-10z"/><path d="M24 40v25h40"/><path d="M64 38v54l46-27z" stroke="${K}"/><path d="M110 65h60"/><circle cx="174" cy="65" r="4"/><path d="M87 79v15"/><path d="M87 94a5 5 0 0 1 0 8a5 5 0 0 1 0 8" stroke="${S}"/><path d="M87 110v6M80 116h14M83 119h8M85.5 122h3" stroke="${S}"/>${mono(82,69,'LNA',K,10)}${mono(150,52,'NF',S,9)}</svg>`
 };
 
 /* ---------- projects ---------- */
 const GH='https://github.com/DiemerSergeev/';
 const PROJ=[
- ['pcb','tr','PCB · test equipment','Universal transformer test stand','Two boards, including an 8-layer measurement PCB, that test Ethernet transformers: capacitance, inductance, winding resistance, turns ratio, insertion loss. Four-wire Kelvin measurement and an STM32 relay matrix.',['STM32F427','8-layer','LabVIEW'],GH+'Printed-Circuit-Projects-IC-Test-Circuits',['assets/img/transformers-3d.jpg','assets/img/transformers-layout.png'],{alt:'https://ecadforge.app/?url=https%3A%2F%2Fgithub.com%2FDiemerSergeev%2FPrinted-Circuit-Projects-IC-Test-Circuits%2Fblob%2Fmaster%2FTransformer_stand%2FPCB2.PcbDoc&document=PCB2.PcbDoc&view=3d'}],
- ['pcb','bga','PCB · high-speed','ADV212 video codec board','Test board for a JPEG2000 codec in a BGA144 package, with an ADV7180 decoder, a 16-bit FMC bus to an STM32F7 and four isolated supplies.',['BGA144','STM32F7 · FMC','I²C'],GH+'Printed-Circuit-Projects-IC-Test-Circuits',['assets/img/adv212-3d.jpg','assets/img/adv212-layout.png'],{alt:'https://ecadforge.app/?url=https%3A%2F%2Fgithub.com%2FDiemerSergeev%2FPrinted-Circuit-Projects-IC-Test-Circuits%2Fblob%2Fmaster%2FADV212%2FPCB1.PcbDoc&document=PCB1.PcbDoc&view=3d'}],
- ['pcb','opamp','PCB · precision analog','Op-amp parameter test board','A 6-layer precision board built to GOST requirements and Analog Devices recommendations. Measures input bias currents, offset voltage, output range, open-loop gain and CMRR.',['6-layer','Relay switching','Precision analog'],GH+'Printed-Circuit-Projects-IC-Test-Circuits',['assets/img/opamp-3d.jpg','assets/img/opamp-layout.png'],{alt:'https://ecadforge.app/?url=https%3A%2F%2Fgithub.com%2FDiemerSergeev%2FPrinted-Circuit-Projects-IC-Test-Circuits%2Fblob%2Fmaster%2FOpAmp_Type3%2FPCB1.PcbDoc&document=PCB1.PcbDoc&view=3d'}],
- ['emb','mcu','Embedded','Firmware driver collection','Drivers for more than 20 ICs written from datasheets: EEPROMs, temperature sensors, I/O expanders, clock buffers, displays.',['C','STM32 · AVR','I²C · SPI'],GH+'Embedded-Software-Projects'],
- ['emb','iot','Embedded & SW','IoT sensor data web app','An ESP32 writes sensor readings to MySQL; an ASP.NET Core MVC app filters, charts and exports them to Excel or XML.',['ESP32','MySQL','C# · ASP.NET Core'],GH+'IoT-Sensor-Data-Management-Web-Application-ASP.NET-Core-MVC'],
- ['emb','net','Software','Linux Ethernet driver','A loadable kernel module in C: network device registration, kernel threads, mutex-protected state, packet statistics, MAC and MTU settings.',['C','Linux kernel','Kbuild'],GH+'Linux-Ethernet-Network-Driver-Development'],
- ['fpga','fpga','FPGA · team project','FPGA sensor system','Distance, temperature and humidity on a VGA screen: HC-SR04 and DHT11 drivers, sensor polling and 640×480 text output on Arty A7. My part: the HC-SR04 driver.',['SystemVerilog','Vivado · Tcl','ILA'],GH+'Project_FPGA'],
- ['fpga','cpu','Digital · RISC-V','SCR1 RISC-V core customization','Moved the reset and trap vectors of the open-source SCR1 core, added a breakpoint handler with its linker script, and simulated it in Verilator.',['RISC-V','Verilator','Assembly · C'],GH+'scr1/tree/lab_scr1_sim'],
- ['fpga','hs','Digital · YADRO school','26 SystemVerilog modules','Verified with testbenches: bit-serial arithmetic, valid/busy handshake converters, a round-robin arbiter, saturating arithmetic, a floating-point sorter.',['SystemVerilog','Handshakes','Arbiters'],GH+'YADRO_FPGA'],
- ['ic','ic','IC · digital','4-bit CMOS counter','From Karnaugh maps to a full-custom layout of about 1200 µm². After extraction the speed limit is 850–900 MHz, against 1.35 GHz on the schematic.',['Virtuoso','DRC / LVS','QRC'],GH+'ic-design-portfolio/tree/main/01-cmos-binary-counter'],
- ['ic','diffamp','IC · analog','Inverter & differential amplifier','Layouts with matched devices, DRC and LVS, parasitic extraction, and a comparison of schematic and post-layout behaviour.',['Analog layout','Assura','QRC'],GH+'ic-design-portfolio/tree/main/03-inverter-and-diff-amp-layout'],
- ['ic','sram','IC · memory','SRAM cell layout','A compact memory cell of about 6.9 × 1.6 µm, tiled into an array with mirrored cells, with an effective area estimate.',['Layout XL','0.18 µm','Arrays'],GH+'ic-design-portfolio/tree/main/04-sram-cell-layout'],
- ['rf','rf','RF · power amplifier','1 GHz GaN power amplifier','Class-B amplifier on a GaN HEMT: bias point, stability, load-pull, microstrip matching and an EM-verified board. 16.5 dB gain, 34.5 dBm output.',['Keysight ADS','Load-pull','RO4350'],GH+'rf-design-portfolio/tree/main/01-gan-power-amplifier-1ghz'],
- ['rf','lna','RF · CMOS','1.8 GHz CMOS low-noise amplifier','0.18 µm CMOS LNA with source degeneration and a cascode; noise-optimal and power-matched versions compared.',['0.18 µm CMOS','Noise figure','Cascode'],GH+'rf-design-portfolio/tree/main/11-cmos-lna-1p8ghz'],
- ['rf','lpf','RF · filter','Chebyshev microstrip low-pass filter','A 5th-order lumped prototype at 1 GHz converted to microstrip stubs with Richards and Kuroda transformations, then laid out.',['Microstrip','Richards / Kuroda','Layout'],GH+'rf-design-portfolio/tree/main/03-microstrip-lowpass-filter-chebyshev']
+ ['pcb','tr','PCB · test equipment','Universal Transformer Test Stand','Two boards, including an 8-layer measurement PCB, that test Ethernet transformers: capacitance, inductance, winding resistance, turns ratio, insertion loss. Four-wire Kelvin measurement and an STM32 relay matrix.',['STM32F427','8-layer','LabVIEW'],GH+'Printed-Circuit-Projects-IC-Test-Circuits',['assets/img/transformers-3d.jpg','assets/img/transformers-layout.png'],{alt:'https://ecadforge.app/?url=https%3A%2F%2Fgithub.com%2FDiemerSergeev%2FPrinted-Circuit-Projects-IC-Test-Circuits%2Fblob%2Fmaster%2FTransformer_stand%2FPCB2.PcbDoc&document=PCB2.PcbDoc&view=3d'}],
+ ['pcb','bga','PCB · high-speed','ADV212 Video Codec Board','Test board for a JPEG2000 codec in a BGA144 package, with an ADV7180 decoder, a 16-bit FMC bus to an STM32F7 and four isolated supplies.',['BGA144','STM32F7 · FMC','I2C'],GH+'Printed-Circuit-Projects-IC-Test-Circuits',['assets/img/adv212-3d.jpg','assets/img/adv212-layout.png'],{alt:'https://ecadforge.app/?url=https%3A%2F%2Fgithub.com%2FDiemerSergeev%2FPrinted-Circuit-Projects-IC-Test-Circuits%2Fblob%2Fmaster%2FADV212%2FPCB1.PcbDoc&document=PCB1.PcbDoc&view=3d'}],
+ ['pcb','opamp','PCB · precision analog','Op-Amp Parameter Test Board','A 6-layer precision board built to GOST requirements and Analog Devices recommendations. Measures input bias currents, offset voltage, output range, open-loop gain and CMRR.',['6-layer','Relay switching','Precision analog'],GH+'Printed-Circuit-Projects-IC-Test-Circuits',['assets/img/opamp-3d.jpg','assets/img/opamp-layout.png'],{alt:'https://ecadforge.app/?url=https%3A%2F%2Fgithub.com%2FDiemerSergeev%2FPrinted-Circuit-Projects-IC-Test-Circuits%2Fblob%2Fmaster%2FOpAmp_Type3%2FPCB1.PcbDoc&document=PCB1.PcbDoc&view=3d'}],
+ ['emb','mcu','Embedded · firmware','Firmware Driver Collection','Firmware written from scratch in C for memories, temperature sensors and hardware monitors, I/O expanders, clock buffers and displays: full bring-up, every operating mode needed for testing, and PC-controlled automation.',['C','STM32 · AVR','SPI · I2C · UART'],GH+'Embedded-Software-Projects',null,{info:'fw',lbl:'Logic analyzer & details'}],
+ ['emb','iot','Embedded & SW','IoT Sensor Data Web App','An ESP32 writes sensor readings to MySQL; an ASP.NET Core MVC app filters, charts and exports them to Excel or XML, deployed on a Linux VM with remote access.',['ESP32','MySQL','C# · ASP.NET Core'],GH+'IoT-Sensor-Data-Management-Web-Application-ASP.NET-Core-MVC',null,{info:'iot',lbl:'Architecture & details'}],
+ ['emb','net','Software','Linux Ethernet Driver','A loadable kernel module in C: network device registration, kernel threads, mutex-protected state, packet statistics, MAC and MTU settings.',['C','Linux kernel','Kbuild'],GH+'Linux-Ethernet-Network-Driver-Development',null,{info:'net',lbl:'Architecture & details'}],
+ ['fpga','fpga','FPGA · team project','FPGA Sensor System','Distance, temperature and humidity on a VGA screen: HC-SR04 and DHT11 sensor drivers, sensor polling and 640×480 text output on an Arty A7 board, debugged in hardware with ILA.',['SystemVerilog','Vivado · Tcl','ILA'],GH+'Project_FPGA'],
+ ['fpga','cpu','Digital · RISC-V','SCR1 RISC-V Core','Hands-on work with the open-source SCR1 core: reset and trap vectors, machine-mode control and status registers, exception and breakpoint handling, linker scripts and simulation in Verilator.',['RISC-V','Verilator','Assembly · C'],GH+'scr1/tree/lab_scr1_sim'],
+ ['fpga','hs','Digital · YADRO school','26 SystemVerilog Modules','Digital design tasks, each verified with its own testbench: finite state machines, arbiters, valid/ready handshakes, bit-serial and saturating arithmetic, and algorithmic tasks such as sorting.',['SystemVerilog','FSM · arbiters','Testbenches'],GH+'YADRO_FPGA'],
+ ['ic','ic','IC · digital','4-Bit CMOS Counter','A synchronous counter taken all the way down to silicon: logic from Karnaugh maps, a transistor-level schematic, full-custom layout, DRC/LVS and extraction. Parasitics bring the speed limit from 1.35 GHz on the schematic to 850–900 MHz after layout.',['Virtuoso','DRC / LVS','QRC'],GH+'ic-design-portfolio/tree/main/01-cmos-binary-counter'],
+ ['ic','diffamp','IC · analog','Inverter & Differential Amplifier','Layouts with matched devices, DRC and LVS, parasitic extraction, and a comparison of schematic and post-layout behaviour.',['Analog layout','Assura','QRC'],GH+'ic-design-portfolio/tree/main/03-inverter-and-diff-amp-layout'],
+ ['ic','sram','IC · memory','SRAM Cell & 4×4 Array','A static RAM cell drawn as compactly as the spacing rules allow, then tiled into a 4×4 array with mirrored rows and columns on shared bit and word lines. Effective array area of about 248 µm², within the 150% limit of the reference.',['Layout XL','180 nm','Arrays'],GH+'ic-design-portfolio/tree/main/04-sram-cell-layout'],
+ ['rf','rf','RF · power amplifier','1 GHz GaN Power Amplifier','Class-B amplifier on a GaN HEMT: bias point, stability, load-pull, microstrip matching and an EM-verified board. 16.5 dB gain, 34.5 dBm output.',['Keysight ADS','Load-pull','RO4350'],GH+'rf-design-portfolio/tree/main/01-gan-power-amplifier-1ghz'],
+ ['rf','lna','RF · CMOS','1.8 GHz CMOS Low-Noise Amplifier','180 nm CMOS LNA with source degeneration and a cascode; noise-optimal and power-matched versions compared.',['180 nm CMOS','Noise figure','Cascode'],GH+'rf-design-portfolio/tree/main/11-cmos-lna-1p8ghz'],
+ ['rf','lpf','RF · filter','Chebyshev Microstrip Low-Pass Filter','A 5th-order lumped prototype at 1 GHz converted to microstrip stubs with Richards and Kuroda transformations, then laid out.',['Microstrip','Richards / Kuroda','Layout'],GH+'rf-design-portfolio/tree/main/03-microstrip-lowpass-filter-chebyshev']
 ];
 const CATS=[['pcb','PCB'],['emb','Embedded & SW'],['fpga','FPGA'],['ic','IC'],['rf','RF']];
 const pgrid=document.getElementById('pgrid'),pcount=document.getElementById('pcount'),tabs=document.getElementById('tabs'),drop=document.getElementById('drop');
 function makeCard(p,k){
-  const [cat,ic,tag,title,txt,chips,url,imgs,glb]=p;
+  const [cat,ic,tag,title,txt,chips,url,imgs,glb]=p;const zo=!!(imgs||(glb&&glb.info));const vl=glb&&glb.lbl?glb.lbl:(glb&&glb.alt?'3D · layout':'PCB layout');
   const c=document.createElement('article');c.className='card';
-  c.innerHTML=`<div class="art ${k%2?'na':'nb'}${imgs?' zoomable':''}">${ICONS[ic]}${imgs?`<span class="view">${glb?'⟳ 3D · layout':'⤢ PCB layout'}</span>`:''}</div>
+  c.innerHTML=`<div class="art ${k%2?'na':'nb'}${zo?' zoomable':''}">${ICONS[ic]}${zo?`<span class="view">${glb&&glb.alt?'⟳ ':'⤢ '}${vl}</span>`:''}</div>
   <div class="body"><span class="tag">${tag}</span><h3>${title}</h3><p>${txt}</p><div class="chips">${chips.map(x=>`<span class="chip">${x}</span>`).join('')}</div>
-  <div class="acts">${imgs?`<button class="glink lbopen" type="button">${glb?'3D &amp; layout ⤢':'PCB layout ⤢'}</button>`:''}<a class="glink" href="${url}" target="_blank" rel="noopener">GitHub →</a></div></div>`;
-  if(imgs){const o=()=>openLB(imgs,title,glb);c.querySelector('.art').addEventListener('click',o);c.querySelector('.lbopen').addEventListener('click',o)}
+  <div class="acts">${zo?`<button class="glink lbopen" type="button">${glb&&glb.alt?'3D &amp; layout':vl} ⤢</button>`:''}<a class="glink" href="${url}" target="_blank" rel="noopener">GitHub →</a></div></div>`;
+  if(zo){const o=()=>openLB(imgs,title,glb);c.querySelector('.art').addEventListener('click',o);c.querySelector('.lbopen').addEventListener('click',o)}
   return c;
 }
 let PCUR=-1,busy=false;
@@ -1095,6 +1184,131 @@ let tx=null;pgrid.addEventListener('touchstart',e=>tx=e.touches[0].clientX,{pass
 pgrid.addEventListener('touchend',e=>{if(tx===null)return;const dx=e.changedTouches[0].clientX-tx;if(Math.abs(dx)>60)showCat(PCUR+(dx<0?1:-1),dx<0?1:-1);tx=null});
 showCat(0,1);addEventListener('resize',moveDrop);document.fonts&&document.fonts.ready.then(moveDrop);
 
+
+/* ---------- firmware driver collection: SPI logic-analyzer view + details ---------- */
+function laSVG(){
+  const TX=[{n:'WREN',m:[0x06]},{n:'RDSR · WEL set',m:[0x05,0x00],s:[null,0x02]},{n:'WRITE page 0x0100',m:[0x02,0x01,0x00,0xA5,0x5A,0xA5,0x5A],more:"+ 124 data bytes"},{n:'RDSR · busy',m:[0x05,0x00],s:[null,0x03]},{n:'RDSR · ready',m:[0x05,0x00],s:[null,0x00]}];
+  const BW=54,bw=BW/8,GAP=30,X0=74,MORE=92,H=14;
+  const ROW={cs:52,sck:104,mosi:156,mosiD:178,miso:226,misoD:248};
+  let x=X0;const seg=[];TX.forEach(t=>{const w=t.m.length*BW+(t.more?MORE:0);seg.push({t,x,w});x+=w+GAP});const W=x+10;
+  const o=[];const P=(d,c,w=1.6,extra='')=>o.push(`<path d="${d}" stroke="${c}" stroke-width="${w}" fill="none" ${extra}/>`);
+  const T=(x,y,t,c,sz=11,a='middle',wt=400)=>o.push(`<text x="${x}" y="${y}" fill="${c}" font-family="JetBrains Mono, monospace" font-size="${sz}" font-weight="${wt}" text-anchor="${a}">${t}</text>`);
+  // grid
+  for(let gx=X0;gx<W;gx+=BW)o.push(`<line x1="${gx}" y1="20" x2="${gx}" y2="262" stroke="#2a231c" stroke-width="1"/>`);
+  [['CS#','cs','#d8955a'],['SCK','sck','#97a6bb'],['MOSI','mosi','#e3b649'],['MISO','miso','#6fc3a0']].forEach(([n,k,c])=>T(10,ROW[k]-3,n,c,12,'start',600));
+  // CS
+  let d=`M${X0-20} ${ROW.cs-H}`;seg.forEach(g=>{d+=` H${g.x-6} V${ROW.cs} H${g.x+g.w+6} V${ROW.cs-H}`});d+=` H${W}`;P(d,'#d8955a');
+  // SCK, MOSI, MISO
+  let ck=`M${X0-20} ${ROW.sck}`,mo=`M${X0-20} ${ROW.mosi}`,mi=`M${X0-20} ${ROW.miso}`;let lm=0,li=0;
+  const lvl=(row,v)=>v?row-H:row;
+  seg.forEach(g=>{
+    T(g.x+g.w/2,24,g.t.n,'#cfc6b8',11.5,'middle',600);
+    g.t.m.forEach((b,i)=>{
+      const bx=g.x+i*BW;
+      for(let k=0;k<8;k++){const bit=(b>>(7-k))&1,xx=bx+k*bw;
+        ck+=` H${xx+bw/2} V${ROW.sck-H} H${xx+bw} V${ROW.sck}`;
+        if(bit!==lm){mo+=` H${xx} V${lvl(ROW.mosi,bit)}`;lm=bit}
+        const sb=g.t.s&&g.t.s[i]!=null?(g.t.s[i]>>(7-k))&1:(g.t.s?1:li);
+        if(sb!==li){mi+=` H${xx} V${lvl(ROW.miso,sb)}`;li=sb}
+      }
+      const hx=v=>'0x'+v.toString(16).toUpperCase().padStart(2,'0');
+      o.push(`<rect x="${bx+3}" y="${ROW.mosiD-10}" width="${BW-6}" height="16" rx="8" fill="rgba(227,182,73,.16)" stroke="rgba(227,182,73,.5)"/>`);T(bx+BW/2,ROW.mosiD+2,hx(b),'#e3b649',10.5);
+      if(g.t.s&&g.t.s[i]!=null){o.push(`<rect x="${bx+3}" y="${ROW.misoD-10}" width="${BW-6}" height="16" rx="8" fill="rgba(111,195,160,.16)" stroke="rgba(111,195,160,.55)"/>`);T(bx+BW/2,ROW.misoD+2,hx(g.t.s[i]),'#6fc3a0',10.5)}
+    });
+    if(g.t.more){const mx=g.x+g.t.m.length*BW;
+      ck+=` H${mx}`;mo+=` H${mx}`;mi+=` H${mx}`;
+      P(`M${mx} ${ROW.sck-H/2}H${mx+MORE}`,'#97a6bb',1.4,'stroke-dasharray="3 4"');P(`M${mx} ${ROW.mosi-H/2}H${mx+MORE}`,'#e3b649',1.4,'stroke-dasharray="3 4"');
+      T(mx+MORE/2,ROW.mosiD+2,g.t.more,'#8d8374',10);
+      ck+=` M${mx+MORE} ${ROW.sck}`;mo+=` M${mx+MORE} ${lvl(ROW.mosi,lm)}`;mi+=` M${mx+MORE} ${lvl(ROW.miso,li)}`;
+    }
+    if(lm){mo+=` H${g.x+g.w} V${ROW.mosi}`;lm=0}
+  });
+  ck+=` H${W}`;mo+=` H${W}`;mi+=` H${W}`;
+  P(ck,'#97a6bb',1.3);P(mo,'#e3b649');P(mi,'#6fc3a0');
+  return `<svg viewBox="0 0 ${W} 266" role="img" aria-label="SPI timing diagram: write enable, status read, page write and busy polling of an EEPROM">${o.join('')}</svg>`;
+}
+function FWINFO(){return `<div class="fw">
+  <div class="la">${laSVG()}</div>
+  <div class="cap">SPI traffic to an AT25512N EEPROM, decoded as on a logic analyzer: write enable, status check, page write, busy polling.</div>
+  <div class="cols">
+    <div class="box"><h4>What the firmware does</h4>
+      <p>Written from scratch in C: brings each IC up, drives it into every mode the test needs and keeps it stable while measurements run. The test sequence is controlled from a PC over UART.</p>
+      <h4>Interfaces</h4><div class="chips"><span class="chip">SPI</span><span class="chip">I2C · SMBus</span><span class="chip">UART</span><span class="chip">GPIO</span><span class="chip">ADC</span><span class="chip">Timers · PWM</span><span class="chip">Interrupts</span></div>
+    </div>
+    <div class="box"><h4>Microcontrollers</h4>
+      <ul><li><b>STM32</b> · F1, F4, F7 series</li><li><b>AVR</b> · ATmega16, 32, 64, 128, 324</li><li><b>ESP32, Arduino</b> · personal and academic projects</li></ul>
+      <h4>Toolchains</h4><div class="chips"><span class="chip">STM32CubeIDE</span><span class="chip">Microchip Studio</span><span class="chip">AVR-GCC</span><span class="chip">PlatformIO</span></div>
+    </div>
+    <div class="box"><h4>Components, by type</h4>
+      <ul><li><b>Memory:</b> 24LC16B, AT25256A, AT25512N</li>
+      <li><b>Temperature, monitoring:</b> LM75, LM57, LM95214, LM96000, MAX1617A, MAX6581, TMP01, AD592, LM135</li>
+      <li><b>I/O expanders, muxes:</b> PCA9539, PCA950x, PCA9544A, PCF8575, XRA1201</li>
+      <li><b>Clock buffers:</b> 9DB102, 9DB106 · <b>Timekeeping:</b> DS1682</li>
+      <li><b>Displays:</b> MT20S4A, WH160x; BOE TDA150 and Innolux R213UCE panels tested over LVDS through a video scaler</li></ul>
+    </div>
+  </div></div>`}
+
+/* ---------- vector diagrams for the embedded / software projects ---------- */
+function dg(W,H,body){return `<svg viewBox="0 0 ${W} ${H}" role="img" font-family="Inter, system-ui, sans-serif"><defs><marker id="dga" viewBox="0 0 10 10" refX="9" refY="5" markerWidth="7" markerHeight="7" orient="auto-start-reverse"><path d="M0 0L10 5L0 10z" fill="#e3b649"/></marker></defs>${body}</svg>`}
+const DB=(x,y,w,h,t,sub,o={})=>{const L=sub?sub.split('|'):[],off=Math.max(0,L.length-1)*7.5;return `<rect x="${x}" y="${y}" width="${w}" height="${h}" rx="9" fill="${o.f||'#1d1813'}" stroke="${o.c||'#e3b649'}" stroke-width="${o.sw||1.4}"/><text x="${x+w/2}" y="${y+(sub?h/2-4-off:h/2+5)}" text-anchor="middle" fill="#efe8dc" font-size="${o.fs||14.5}" font-weight="600">${t}</text>${L.map((l,i)=>`<text x="${x+w/2}" y="${y+h/2+15+i*15-off}" text-anchor="middle" fill="#a99f8f" font-size="11.5" font-family="JetBrains Mono, monospace">${l}</text>`).join('')}`};
+const DA=(d,lab,lx,ly,o={})=>`<path d="${d}" fill="none" stroke="#e3b649" stroke-width="1.6" ${o.dash?'stroke-dasharray="5 4"':''} marker-end="url(#dga)" ${o.both?'marker-start="url(#dga)"':''}/>${lab?`<text x="${lx}" y="${ly}" text-anchor="${o.a||'middle'}" fill="#cfa94a" font-size="11" font-family="JetBrains Mono, monospace">${lab}</text>`:''}`;
+function IOTINFO(){
+  const svg=dg(1120,250,
+    DB(10,60,150,74,'BMP180','temperature|pressure')+DA('M160 97H196')+
+    DB(200,60,160,74,'ESP32','reads sensor|connects over Wi-Fi')+DA('M360 97H404','INSERT',382,88)+
+    DB(408,60,190,74,'MySQL','SENSOR_DB|SENSOR_DATA_TABLE')+DA('M598 97H642','SQL',620,88)+
+    DB(646,48,230,98,'ASP.NET Core MVC','C# · .NET 8|controllers · models · Razor',{c:'#d8955a',sw:2})+DA('M876 97H920','HTTPS',898,88)+
+    DB(924,60,186,74,'Browser','remote access')+
+    DA('M683 146V178')+DA('M761 146V178')+DA('M839 146V178')+
+    DB(646,182,74,50,'Table','filters',{fs:13})+DB(724,182,74,50,'Chart','graphs',{fs:13})+DB(802,182,74,50,'Export','xlsx/xml',{fs:13})+
+    `<rect x="634" y="18" width="254" height="226" rx="12" fill="none" stroke="#4a3c2d" stroke-dasharray="6 5"/><text x="761" y="36" text-anchor="middle" fill="#8d8374" font-size="11" font-family="JetBrains Mono, monospace">Linux VM · Cloudflare Tunnel</text>`);
+  return `<div class="fw"><div class="la">${svg}</div>
+  <div class="cap">From a sensor to a web page: the ESP32 writes every reading to MySQL, the web app turns the table into filters, charts and reports.</div>
+  <div class="cols two">
+    <div class="box"><h4>About the project</h4>
+      <p>An end-to-end IoT system: an ESP32 reads a BMP180 sensor, connects to MySQL over Wi-Fi and inserts a temperature and a pressure row on every cycle. An ASP.NET Core MVC application reads the table and makes the data useful: a dashboard, a filtered archive, time-series charts and exports.</p>
+      <p>The app ran on a Linux virtual machine behind a web server and was published through a Cloudflare Tunnel for remote access. Database credentials are kept in environment variables, not in the code.</p>
+    </div>
+    <div class="box"><h4>Features</h4>
+      <ul><li><b>Dashboard:</b> total number of records received from the sensors</li>
+      <li><b>Archive:</b> filters by sensor, data type, position and date range</li>
+      <li><b>Charts:</b> any measurement over a chosen interval</li>
+      <li><b>Export:</b> the current selection to Excel or XML</li></ul>
+      <h4>Stack</h4><div class="chips"><span class="chip">ESP32</span><span class="chip">BMP180</span><span class="chip">MySQL</span><span class="chip">C# · .NET 8</span><span class="chip">ASP.NET Core MVC</span><span class="chip">ClosedXML</span><span class="chip">Linux VM</span><span class="chip">Cloudflare Tunnel</span></div>
+    </div>
+  </div></div>`}
+function NETINFO(){
+  const svg=dg(1120,300,
+    DB(10,14,250,62,'User space','ip link · ip -s link',{c:'#97a6bb'})+
+    DB(10,118,250,150,'Module load','insmod net_drv.ko|module_param: start counters|alloc_netdev → ether_setup|register_netdev',{fs:14})+
+    DA('M260 193H318','registers',289,184)+
+    DA('M260 45H318','',0,0,{both:true})+
+    DB(322,14,300,254,'net_device_ops','',{c:'#d8955a',sw:2})+
+    ['ndo_open','ndo_stop','ndo_start_xmit','ndo_get_stats','ndo_set_mac_address','ndo_change_mtu'].map((t,i)=>`<rect x="342" y="${56+i*34}" width="260" height="26" rx="5" fill="#15110d" stroke="#4a3c2d"/><text x="356" y="${73+i*34}" fill="#e9dcc2" font-size="12.5" font-family="JetBrains Mono, monospace">${t}</text>`).join('')+
+    DA('M602 69H690','kthread_run',646,61)+DA('M602 103H690','kthread_stop',646,121,{dash:true})+
+    DB(694,14,200,70,'TX thread','every 1 s: tx_packets++|tx_bytes += MTU')+
+    DB(694,96,200,70,'RX thread','every 1 s: rx_packets++|rx_bytes += MTU')+
+    DA('M894 49H960 V196','mut1',934,40)+DA('M894 131H930 V196','mut2',915,122)+
+    DA('M602 137H660 V230 H900','both counters, 2 × MTU',720,250,{a:'start'})+
+    DB(904,200,206,62,'dev->stats','tx / rx · packets · bytes',{c:'#d8955a',sw:2})+
+    DA('M1007 200V180 H1040 V18 H262','ndo_get_stats',1040,10,{dash:true,a:'end'}));
+  return `<div class="fw"><div class="la">${svg}</div>
+  <div class="cap">How the driver is built: the module registers an Ethernet device, two kernel threads update the statistics under mutexes, user space reads them back.</div>
+  <div class="cols two">
+    <div class="box"><h4>About the project</h4>
+      <p>A Linux Ethernet network driver written in C and built as a loadable kernel module. It registers a network device with the kernel's networking subsystem and implements its operations: open and stop, transmit, statistics, MAC address and MTU changes.</p>
+      <p>When the interface goes up, two kernel threads start, one for transmit and one for receive statistics; they stop when it goes down. Each counter set is protected by its own mutex, so the threads and the transmit path never corrupt shared state.</p>
+    </div>
+    <div class="box"><h4>What it shows</h4>
+      <ul><li><b>Kernel API:</b> net_device, net_device_ops, ether_setup</li>
+      <li><b>Concurrency:</b> kernel threads and mutex synchronization</li>
+      <li><b>Configuration:</b> module parameters, MAC and MTU from user space</li>
+      <li><b>Testing:</b> load and unload, interface registration, packet counters, on a Linux VM</li></ul>
+      <h4>Stack</h4><div class="chips"><span class="chip">C</span><span class="chip">Linux kernel</span><span class="chip">Kbuild · Make</span><span class="chip">kthreads</span><span class="chip">Mutexes</span><span class="chip">iproute2</span></div>
+    </div>
+  </div></div>`}
+const INFO={fw:()=>FWINFO(),iot:()=>IOTINFO(),net:()=>NETINFO()};
+
 /* ---------- lightbox with 3D / layout switch and a 1:1 loupe ---------- */
 const fine=matchMedia('(hover:hover) and (pointer:fine)').matches;
 const lb=document.getElementById('lb'),lbi=document.getElementById('lbi'),lens=document.getElementById('lbl'),lseg=document.getElementById('lbseg');
@@ -1105,7 +1319,7 @@ const CROP={x:412,y:114,w:904,h:605};
 function fitA(){const w=document.getElementById('lbAw');if(!w)return;const W=w.clientWidth,H=w.clientHeight;if(!W||!H)return;const s=Math.min(W/CROP.w,H/CROP.h);
   [...w.children].forEach(c=>{c.style.width=CROP.w*s+'px';c.style.height=CROP.h*s+'px';c.style.left=(W-CROP.w*s)/2+'px';c.style.top=(H-CROP.h*s)/2+'px';const f=c.querySelector('iframe');f.style.transform=`translate(${-CROP.x*s}px,${-CROP.y*s}px) scale(${s})`})}
 addEventListener('resize',fitA);
-addEventListener('load',()=>{const go=()=>PROJ.forEach(p=>{if(p[7]){const im=new Image();im.decoding='async';im.src=p[7][1]}});('requestIdleCallback' in window)?requestIdleCallback(go,{timeout:3000}):setTimeout(go,1500)});
+addEventListener('load',()=>{const go=()=>PROJ.forEach(p=>{if(p[7]&&p[7][1]){const im=new Image();im.decoding='async';im.src=p[7][1]}});('requestIdleCallback' in window)?requestIdleCallback(go,{timeout:3000}):setTimeout(go,1500)});
 function showLB(k){LCUR=k;lseg.querySelectorAll('button').forEach(b=>b.classList.toggle('on',b.dataset.k===k));lb.classList.toggle('mA',k==='alt');
   if(k==='alt'){lb.classList.remove('m3');lens.style.display='none';if(V3)V3.spin(false);const w=document.getElementById('lbAw');let c=[...w.children].find(x=>x.dataset.u===LGLB.alt);if(!c){c=document.createElement('div');c.className='vAclip';c.dataset.u=LGLB.alt;const f=document.createElement('iframe');f.title='3D PCB viewer';f.allow='fullscreen';f.src=LGLB.alt;f.addEventListener('load',()=>setTimeout(()=>{c.dataset.ready=1;if(c.classList.contains('on'))document.getElementById('lbAs').classList.remove('show')},2500));c.appendChild(f);w.appendChild(c)}[...w.children].forEach(x=>x.classList.toggle('on',x===c));requestAnimationFrame(()=>requestAnimationFrame(fitA));document.getElementById('lbAs').classList.toggle('show',!c.dataset.ready);return}
   if(k==='3d'){lb.classList.add('m3');lens.style.display='none';start3D()}else{lb.classList.remove('m3');const sp=document.getElementById('lbIs');if(lbi.getAttribute('src')!==LIMGS[1]){sp.classList.add('show');lbi.style.opacity=0;lbi.onload=()=>{sp.classList.remove('show');lbi.style.opacity=1};lbi.src=LIMGS[1];if(lbi.complete&&lbi.naturalWidth){sp.classList.remove('show');lbi.style.opacity=1}}if(V3)V3.spin(false)}}
@@ -1118,11 +1332,14 @@ async function start3D(){
   }catch(e){ld.textContent='3D view could not be loaded in this browser'}
 }
 document.querySelectorAll('.v3bar button').forEach(b=>b.addEventListener('click',()=>{if(!V3)return;const v=b.dataset.v;if(v==='spin')V3.spin(true);else V3.setView(v)}));
-function openLB(imgs,t,glb){LIMGS=imgs;LGLB=glb||null;document.getElementById('lbAbtn').style.display=(glb&&glb.alt)?'':'none';lb.classList.remove('full');showLB('layout');lb.classList.add('open');document.body.style.overflow='hidden';document.getElementById('lbt').textContent=t}
-function closeLB(){lb.classList.remove('open','m3','mA');if(V3)V3.spin(false);lens.style.display='none';document.body.style.overflow=''}
+function openLB(imgs,t,glb){LIMGS=imgs||['',''];LGLB=glb||null;lb.classList.toggle('mF',!!(glb&&glb.info));if(glb&&glb.info){const F=document.getElementById('lbF');F.innerHTML=`<div class="mfh"><div class="t"><small>${glb.lbl}</small>${t}</div><button type="button" id="mfx">Close ✕</button></div><div class="mfb">${INFO[glb.info]()}</div>`;F.querySelector('#mfx').onclick=closeLB;fitMF();void lb.offsetWidth;lb.classList.add('open');document.body.style.overflow='hidden';return}lseg.querySelector('[data-k="layout"]').textContent=(glb&&glb.lbl&&!glb.alt)?glb.lbl:'PCB layout';document.getElementById('lbAbtn').style.display=(glb&&glb.alt)?'':'none';lb.classList.remove('full');showLB('layout');void lb.offsetWidth;lb.classList.add('open');document.body.style.overflow='hidden';document.getElementById('lbt').textContent=t}
+function closeLB(){lb.classList.remove('open');clearTimeout(closeLB.t);closeLB.t=setTimeout(()=>{if(!lb.classList.contains('open'))lb.classList.remove('m3','mA','mF')},560);if(V3)V3.spin(false);lens.style.display='none';document.body.style.overflow=''}
 lseg.querySelectorAll('button').forEach(b=>b.addEventListener('click',()=>showLB(b.dataset.k)));
 document.getElementById('lbx').onclick=closeLB;
 document.getElementById('lbs').addEventListener('click',e=>{if(e.target.id==='lbs')closeLB()});
+lb.addEventListener('click',e=>{if(e.target===lb&&lb.classList.contains('mF'))closeLB()});
+function fitMF(){const F=document.getElementById('lbF'),b=F.querySelector('.mfb');if(!b)return;b.style.zoom=1;if(innerWidth<900)return;const avail=innerHeight-48-F.querySelector('.mfh').offsetHeight;const h=b.scrollHeight;if(h>avail)b.style.zoom=(avail/h).toFixed(3)}
+addEventListener('resize',()=>{if(lb.classList.contains('mF'))fitMF()});
 if(fine){
   lbi.addEventListener('mousemove',e=>{
     
@@ -1153,7 +1370,7 @@ document.querySelectorAll('.cpop').forEach(c=>{
   m.querySelector('.pc').addEventListener('click',async e=>{e.stopPropagation();const b=e.currentTarget;b.textContent=(await copyText(d.v))?'Copied ✓':'Copy failed';setTimeout(()=>b.textContent='Copy',1600)});
 });
 document.querySelectorAll('[data-copy]').forEach(b=>b.addEventListener('click',async()=>{const t=b.dataset.copy;const o=b.textContent;b.textContent=(await copyText(t))?'Copied ✓':'Copy failed';setTimeout(()=>b.textContent=o,1600)}));
-document.querySelectorAll('[data-reveal]').forEach(b=>b.addEventListener('click',()=>{const dd=b.closest('dd');dd.innerHTML=`<a href="tel:+84373925903">+84 373 925 903</a> <button class="cbtn" data-copy2>Copy</button>`;dd.querySelector('[data-copy2]').onclick=async e=>{e.currentTarget.textContent=(await copyText('+84 373 925 903'))?'Copied ✓':'Copy failed'}}));
+document.querySelectorAll('[data-reveal]').forEach(b=>b.addEventListener('click',()=>{const dd=b.closest('dd');dd.innerHTML=`<a href="tel:+84373925903">+84 373 925 903</a>`}));
 document.addEventListener('click',e=>{if(!e.target.closest('.cpop'))closePops()});
 addEventListener('keydown',e=>{if(e.key==='Escape')closePops()});
 
@@ -1163,7 +1380,7 @@ const menuHTML=`<p>Choose the version for your role · opens in a new tab</p>`+C
 function closeCV(){document.querySelectorAll('[data-cv]').forEach(c=>{c.classList.remove('open');c.querySelector('button').setAttribute('aria-expanded','false')})}
 document.querySelectorAll('[data-cv]').forEach(c=>{
   const m=document.createElement('div');m.className='cvmenu';m.innerHTML=menuHTML;c.appendChild(m);
-  c.querySelector('button').addEventListener('click',e=>{e.stopPropagation();const o=!c.classList.contains('open');closeCV();if(o){c.classList.add('open');c.querySelector('button').setAttribute('aria-expanded','true')}});
+  c.querySelector('button').addEventListener('click',e=>{e.stopPropagation();const o=!c.classList.contains('open');closeCV();closePops();if(o){c.classList.add('open');c.querySelector('button').setAttribute('aria-expanded','true')}});
 });
 document.addEventListener('click',e=>{if(!e.target.closest('[data-cv]'))closeCV()});
 
